@@ -1,0 +1,21 @@
+{
+  "features": [
+    "click_frequency_hz",
+    "click_interval_mean_ms",
+    "click_interval_std_ms",
+    "click_interval_cv",
+    "scroll_speed_mean",
+    "scroll_speed_std",
+    "scroll_interval_mean_ms",
+    "scroll_interval_cv",
+    "interaction_frequency_hz",
+    "repeated_pattern_score",
+    "event_rate_hz",
+    "repeated_action_ratio",
+    "burstiness_index",
+    "zero_pause_ratio"
+  ],
+  "window_size": 80,
+  "stride": 30,
+  "scaler_type": "StandardScaler"
+}

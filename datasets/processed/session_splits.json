@@ -1,0 +1,32 @@
+{
+  "train": [
+    "TG-006EDEFD503A",
+    "TG-239F40986C71",
+    "TG-5DA93C2BA70B",
+    "TG-8A4680BE0FB1",
+    "TG-915A49A5AD86",
+    "TG-9CD726F80DE7",
+    "TG-9EFA5346A59D",
+    "TG-B324217E158C",
+    "TG-B8F9B4511E85",
+    "TG-CFB1C5E0A58F",
+    "TG-EBD71268DF9E",
+    "TG-ECC4BE1CA54B"
+  ],
+  "val": [
+    "TG-481E6080FDBC",
+    "TG-79872442B282",
+    "TG-9DCA64E027E7"
+  ],
+  "test": [
+    "TG-3F35822EA7D1",
+    "TG-58D6B1CEFDE8",
+    "TG-6369E548C7C9",
+    "TG-72E096658403",
+    "TG-9685F5895D8C",
+    "TG-EC59167A6C62"
+  ],
+  "edge_short": [
+    "TG-3EE70EF9F6A0"
+  ]
+}

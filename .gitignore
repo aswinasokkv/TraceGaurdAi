@@ -1,0 +1,22 @@
+# Python & Virtual Environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node & Frontend Build
+.tools/
+frontend/node_modules/
+frontend/dist/
+
+# Runtime State, Databases & Logs
+.env
+.traceguard_pids.json
+logs/
+traceguard.db
+*.log
+
+# Downloaded / Large Public Raw & Intermediate Binary Datasets
+datasets/raw/
+datasets/processed/*.npz

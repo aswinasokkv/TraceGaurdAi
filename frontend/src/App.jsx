@@ -1,0 +1,89 @@
+import React, { useEffect, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import FloatingSimulator from './components/FloatingSimulator';
+import AccessRestricted from './components/AccessRestricted';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import UserDashboardPage from './pages/UserDashboardPage';
+import ProtectedResourcesPage from './pages/ProtectedResourcesPage';
+import AdminDashboard from './dashboard/AdminDashboard';
+import SessionDetailPage from './dashboard/SessionDetailPage';
+import { getStoredUser } from './services/api';
+import { behaviourTracker } from './trackers/behaviourTracker';
+
+function AppShell() {
+  const [user, setUser] = useState(() => getStoredUser());
+  const [sessionState, setSessionState] = useState(behaviourTracker.lastStatus);
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
+  useEffect(() => {
+    behaviourTracker.init();
+    const unsub = behaviourTracker.subscribe(setSessionState);
+    return () => {
+      unsub();
+    };
+  }, []);
+
+  useEffect(() => {
+    behaviourTracker.recordNavigation(location.pathname);
+  }, [location.pathname]);
+
+  const isSiteBlocked = !isAdminRoute && sessionState?.status === 'BLOCKED';
+
+  return (
+    <div
+      className={`min-h-screen flex flex-col ${
+        isAdminRoute ? 'bg-[#060b18] text-slate-100' : 'bg-white text-slate-900'
+      }`}
+    >
+      <Navbar user={user} setUser={setUser} sessionState={sessionState} />
+
+      {/* Entire-page lockdown overlay when a bot session is detected */}
+      {isSiteBlocked && (
+        <AccessRestricted
+          sessionId={sessionState?.session_id}
+          reason={sessionState?.detection_reason}
+          trustScore={sessionState?.trust_score}
+        />
+      )}
+
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/login" element={<LoginPage setUser={setUser} />} />
+          <Route path="/register" element={<RegisterPage setUser={setUser} />} />
+          <Route path="/dashboard" element={<UserDashboardPage user={user} sessionState={sessionState} />} />
+          <Route path="/resources" element={<ProtectedResourcesPage sessionState={sessionState} />} />
+          <Route path="/simulator" element={<Navigate to="/" replace />} />
+          <Route path="/admin" element={<AdminDashboard user={user} />} />
+          <Route path="/admin/sessions/:sessionId" element={<SessionDetailPage />} />
+        </Routes>
+      </main>
+
+      {!isAdminRoute && <FloatingSimulator sessionState={sessionState} />}
+
+      <footer
+        className={`py-5 text-center text-xs ${
+          isAdminRoute
+            ? 'border-t border-slate-800/70 text-slate-500'
+            : 'border-t border-slate-200 text-slate-500 bg-slate-50'
+        }`}
+      >
+        ApexTrust Bank · Protected by TRACEGUARD AI Multimodal Fraud Shield · Zero Keystroke Content Logging
+      </footer>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
+  );
+}

@@ -1,0 +1,242 @@
+{
+  "evaluation_scope": "Strictly held-out test sessions (never seen in training, scaling, or fusion CV)",
+  "test_sessions": [
+    "TG-3F35822EA7D1",
+    "TG-58D6B1CEFDE8",
+    "TG-6369E548C7C9",
+    "TG-72E096658403",
+    "TG-9685F5895D8C",
+    "TG-EC59167A6C62"
+  ],
+  "models": {
+    "mouse_bilstm": {
+      "accuracy": 0.9912390488110138,
+      "precision": 0.984,
+      "recall": 0.9879518072289156,
+      "f1_score": 0.9859719438877755,
+      "roc_auc": 0.9997955458196423,
+      "fpr": 0.007272727272727273,
+      "fnr": 0.012048192771084338,
+      "confusion_matrix": [
+        [
+          546,
+          4
+        ],
+        [
+          3,
+          246
+        ]
+      ],
+      "support": {
+        "human": 550,
+        "bot": 249
+      },
+      "inference_ms_per_window": 0.3877647609505253
+    },
+    "keyboard_rf": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "confusion_matrix": [
+        [
+          64,
+          0
+        ],
+        [
+          0,
+          52
+        ]
+      ],
+      "support": {
+        "human": 64,
+        "bot": 52
+      },
+      "inference_ms_per_window": 0.04750579310454888
+    },
+    "keyboard_bilstm_exp": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "confusion_matrix": [
+        [
+          66,
+          0
+        ],
+        [
+          0,
+          52
+        ]
+      ],
+      "support": {
+        "human": 66,
+        "bot": 52
+      }
+    },
+    "browser_rf": {
+      "accuracy": 0.96875,
+      "precision": 0.9814814814814815,
+      "recall": 0.9298245614035088,
+      "f1_score": 0.954954954954955,
+      "roc_auc": 0.9971044115142225,
+      "fpr": 0.009708737864077669,
+      "fnr": 0.07017543859649122,
+      "confusion_matrix": [
+        [
+          204,
+          2
+        ],
+        [
+          8,
+          106
+        ]
+      ],
+      "support": {
+        "human": 206,
+        "bot": 114
+      },
+      "inference_ms_per_window": 0.02186677812403559
+    },
+    "session_isolation_forest": {
+      "accuracy": 0.69375,
+      "precision": 0.8636363636363636,
+      "recall": 0.16666666666666666,
+      "f1_score": 0.27941176470588236,
+      "roc_auc": 0.8693152784874808,
+      "fpr": 0.014563106796116505,
+      "fnr": 0.8333333333333334,
+      "confusion_matrix": [
+        [
+          203,
+          3
+        ],
+        [
+          95,
+          19
+        ]
+      ],
+      "support": {
+        "human": 206,
+        "bot": 114
+      }
+    },
+    "multimodal_fusion": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "support": {
+        "human": 8,
+        "bot": 16
+      },
+      "inference_ms_per_slice": 0.1396359166771314
+    },
+    "multimodal_fusion_mouse_only": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0,
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          16
+        ]
+      ],
+      "support": {
+        "human": 8,
+        "bot": 16
+      }
+    }
+  },
+  "session_breakdown": [
+    {
+      "session_id": "TG-3F35822EA7D1",
+      "true_label": "BOT",
+      "mean_bot_probability": 0.999521404504776,
+      "mean_mouse_prob": 0.9968200922012329,
+      "mean_keyboard_prob": 0.9958974358974358,
+      "mean_browser_prob": 0.9217732521782601
+    },
+    {
+      "session_id": "TG-58D6B1CEFDE8",
+      "true_label": "HUMAN",
+      "mean_bot_probability": 0.0007403937488561496,
+      "mean_mouse_prob": 0.03570650890469551,
+      "mean_keyboard_prob": 0.0,
+      "mean_browser_prob": 0.12985668816976456
+    },
+    {
+      "session_id": "TG-6369E548C7C9",
+      "true_label": "HUMAN",
+      "mean_bot_probability": 0.0008072165946941823,
+      "mean_mouse_prob": 0.026976073160767555,
+      "mean_keyboard_prob": 0.0,
+      "mean_browser_prob": 0.15389689911668783
+    },
+    {
+      "session_id": "TG-72E096658403",
+      "true_label": "BOT",
+      "mean_bot_probability": 0.9988920539617538,
+      "mean_mouse_prob": 0.9892897605895996,
+      "mean_keyboard_prob": 1.0,
+      "mean_browser_prob": 0.7847804113042312
+    },
+    {
+      "session_id": "TG-9685F5895D8C",
+      "true_label": "BOT",
+      "mean_bot_probability": 0.9977361857891083,
+      "mean_mouse_prob": 0.9960256218910217,
+      "mean_keyboard_prob": 1.0,
+      "mean_browser_prob": 0.6543814954348783
+    },
+    {
+      "session_id": "TG-EC59167A6C62",
+      "true_label": "BOT",
+      "mean_bot_probability": 0.9925485849380493,
+      "mean_mouse_prob": 0.7301222681999207,
+      "mean_keyboard_prob": 0.9991025641025642,
+      "mean_browser_prob": 0.7807442684426086
+    }
+  ],
+  "auxiliary_human_benchmarks": {
+    "balabit_rdp_human_benchmark": {
+      "windows_evaluated": 600,
+      "mean_bot_probability": 0.6937166452407837,
+      "human_pass_rate_at_0.5": 0.24333333333333335,
+      "note": "9 Hz RDP administrative sessions vs 60 Hz browser training distribution"
+    },
+    "cmu_keystroke_human_benchmark": {
+      "windows_evaluated": 500,
+      "mean_bot_probability": 0.08491833333333333,
+      "human_pass_rate_at_0.5": 1.0,
+      "note": "Fixed password '.tie5Roanl' (11 chars) typed by 51 human subjects"
+    }
+  }
+}

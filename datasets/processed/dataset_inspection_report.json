@@ -1,0 +1,464 @@
+{
+  "custom_traceguard": {
+    "available": true,
+    "name": "TraceGuard Custom Multimodal Dataset",
+    "path": "/home/vml24ad039/Downloads/Ap/traceguard_all_raw_all.csv",
+    "format": "CSV",
+    "records": 29885,
+    "sessions": 22,
+    "columns": [
+      "modality",
+      "event_id",
+      "session_id",
+      "task_id",
+      "timestamp",
+      "event_type",
+      "x_position",
+      "y_position",
+      "time_diff",
+      "movement_distance",
+      "speed",
+      "acceleration",
+      "jerk",
+      "direction",
+      "curvature",
+      "click_interval",
+      "scroll_delta_y",
+      "key_hold_duration",
+      "key_interval",
+      "pause_duration",
+      "element_type",
+      "scroll_distance",
+      "scroll_speed",
+      "interaction_duration",
+      "sequence_index",
+      "label",
+      "simulation_type",
+      "data_origin",
+      "created_at"
+    ],
+    "modalities": {
+      "mouse": 26445,
+      "keyboard": 2500,
+      "browser": 940
+    },
+    "class_distribution_rows": {
+      "HUMAN": 17113,
+      "BOT": 12772
+    },
+    "class_distribution_sessions": {
+      "BOT": 14,
+      "HUMAN": 8
+    },
+    "simulation_types": {
+      "HUMAN_REAL": 17113,
+      "bezier_curve": 4689,
+      "random_jitter": 2195,
+      "straight_line": 1981,
+      "automated_keyboard": 1614,
+      "constant_speed": 1299,
+      "replay_based": 587,
+      "automated_clicking": 407
+    },
+    "missing_values": {
+      "x_position": 3440,
+      "y_position": 3440,
+      "time_diff": 3440,
+      "movement_distance": 3440,
+      "speed": 3440,
+      "acceleration": 3440,
+      "jerk": 3440,
+      "direction": 3440,
+      "curvature": 3440,
+      "click_interval": 28820,
+      "scroll_delta_y": 3440,
+      "key_hold_duration": 28635,
+      "key_interval": 28656,
+      "pause_duration": 29731,
+      "element_type": 28945,
+      "scroll_distance": 28945,
+      "scroll_speed": 28945,
+      "interaction_duration": 28945,
+      "sequence_index": 28945,
+      "simulation_type": 17113
+    },
+    "duplicate_rows": 0,
+    "timestamp_unit": "milliseconds (relative per session/task)",
+    "session_details": [
+      {
+        "session_id": "TG-006EDEFD503A",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "straight_line"
+        ],
+        "total_events": 1055,
+        "mouse_events": 915,
+        "keyboard_events": 96,
+        "browser_events": 44,
+        "duration_ms": 26655.5
+      },
+      {
+        "session_id": "TG-239F40986C71",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "straight_line"
+        ],
+        "total_events": 926,
+        "mouse_events": 813,
+        "keyboard_events": 64,
+        "browser_events": 49,
+        "duration_ms": 21265.0
+      },
+      {
+        "session_id": "TG-3EE70EF9F6A0",
+        "label": "HUMAN",
+        "data_origin": "REAL_HUMAN",
+        "simulation_types": [],
+        "total_events": 6,
+        "mouse_events": 3,
+        "keyboard_events": 0,
+        "browser_events": 3,
+        "duration_ms": 7994.4
+      },
+      {
+        "session_id": "TG-3F35822EA7D1",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "bezier_curve"
+        ],
+        "total_events": 1269,
+        "mouse_events": 1129,
+        "keyboard_events": 96,
+        "browser_events": 44,
+        "duration_ms": 41486.4
+      },
+      {
+        "session_id": "TG-481E6080FDBC",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "bezier_curve"
+        ],
+        "total_events": 1071,
+        "mouse_events": 957,
+        "keyboard_events": 64,
+        "browser_events": 50,
+        "duration_ms": 24142.1
+      },
+      {
+        "session_id": "TG-58D6B1CEFDE8",
+        "label": "HUMAN",
+        "data_origin": "REAL_HUMAN",
+        "simulation_types": [],
+        "total_events": 2565,
+        "mouse_events": 2298,
+        "keyboard_events": 230,
+        "browser_events": 37,
+        "duration_ms": 144916.0
+      },
+      {
+        "session_id": "TG-5DA93C2BA70B",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "random_jitter"
+        ],
+        "total_events": 1199,
+        "mouse_events": 1059,
+        "keyboard_events": 96,
+        "browser_events": 44,
+        "duration_ms": 37454.1
+      },
+      {
+        "session_id": "TG-6369E548C7C9",
+        "label": "HUMAN",
+        "data_origin": "REAL_HUMAN",
+        "simulation_types": [],
+        "total_events": 3716,
+        "mouse_events": 3482,
+        "keyboard_events": 196,
+        "browser_events": 38,
+        "duration_ms": 179648.0
+      },
+      {
+        "session_id": "TG-72E096658403",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "automated_keyboard"
+        ],
+        "total_events": 623,
+        "mouse_events": 483,
+        "keyboard_events": 96,
+        "browser_events": 44,
+        "duration_ms": 17670.1
+      },
+      {
+        "session_id": "TG-79872442B282",
+        "label": "HUMAN",
+        "data_origin": "REAL_HUMAN",
+        "simulation_types": [],
+        "total_events": 2860,
+        "mouse_events": 2617,
+        "keyboard_events": 204,
+        "browser_events": 39,
+        "duration_ms": 114957.0
+      },
+      {
+        "session_id": "TG-8A4680BE0FB1",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "random_jitter"
+        ],
+        "total_events": 996,
+        "mouse_events": 882,
+        "keyboard_events": 64,
+        "browser_events": 50,
+        "duration_ms": 21702.300000000003
+      },
+      {
+        "session_id": "TG-915A49A5AD86",
+        "label": "HUMAN",
+        "data_origin": "REAL_HUMAN",
+        "simulation_types": [],
+        "total_events": 2565,
+        "mouse_events": 2348,
+        "keyboard_events": 166,
+        "browser_events": 51,
+        "duration_ms": 98508.0
+      },
+      {
+        "session_id": "TG-9685F5895D8C",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "constant_speed"
+        ],
+        "total_events": 1299,
+        "mouse_events": 1159,
+        "keyboard_events": 96,
+        "browser_events": 44,
+        "duration_ms": 35703.4
+      },
+      {
+        "session_id": "TG-9CD726F80DE7",
+        "label": "HUMAN",
+        "data_origin": "REAL_HUMAN",
+        "simulation_types": [],
+        "total_events": 1578,
+        "mouse_events": 1378,
+        "keyboard_events": 164,
+        "browser_events": 36,
+        "duration_ms": 83236.0
+      },
+      {
+        "session_id": "TG-9DCA64E027E7",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "automated_keyboard"
+        ],
+        "total_events": 497,
+        "mouse_events": 383,
+        "keyboard_events": 64,
+        "browser_events": 50,
+        "duration_ms": 45004.5
+      },
+      {
+        "session_id": "TG-9EFA5346A59D",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "replay_based"
+        ],
+        "total_events": 587,
+        "mouse_events": 447,
+        "keyboard_events": 96,
+        "browser_events": 44,
+        "duration_ms": 21247.8
+      },
+      {
+        "session_id": "TG-B324217E158C",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "automated_keyboard"
+        ],
+        "total_events": 494,
+        "mouse_events": 381,
+        "keyboard_events": 64,
+        "browser_events": 49,
+        "duration_ms": 15665.0
+      },
+      {
+        "session_id": "TG-B8F9B4511E85",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "bezier_curve"
+        ],
+        "total_events": 1279,
+        "mouse_events": 1139,
+        "keyboard_events": 96,
+        "browser_events": 44,
+        "duration_ms": 48740.5
+      },
+      {
+        "session_id": "TG-CFB1C5E0A58F",
+        "label": "HUMAN",
+        "data_origin": "REAL_HUMAN",
+        "simulation_types": [],
+        "total_events": 2519,
+        "mouse_events": 2296,
+        "keyboard_events": 174,
+        "browser_events": 49,
+        "duration_ms": 111327.0
+      },
+      {
+        "session_id": "TG-EBD71268DF9E",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "bezier_curve"
+        ],
+        "total_events": 1070,
+        "mouse_events": 957,
+        "keyboard_events": 64,
+        "browser_events": 49,
+        "duration_ms": 33566.700000000004
+      },
+      {
+        "session_id": "TG-EC59167A6C62",
+        "label": "BOT",
+        "data_origin": "SCRIPTED_BOT",
+        "simulation_types": [
+          "automated_clicking"
+        ],
+        "total_events": 407,
+        "mouse_events": 267,
+        "keyboard_events": 96,
+        "browser_events": 44,
+        "duration_ms": 16460.8
+      },
+      {
+        "session_id": "TG-ECC4BE1CA54B",
+        "label": "HUMAN",
+        "data_origin": "REAL_HUMAN",
+        "simulation_types": [],
+        "total_events": 1304,
+        "mouse_events": 1052,
+        "keyboard_events": 214,
+        "browser_events": 38,
+        "duration_ms": 68028.0
+      }
+    ]
+  },
+  "balabit": {
+    "available": true,
+    "name": "Balabit Mouse Dynamics Challenge",
+    "path": "/home/vml24ad039/Downloads/Ap/datasets/raw/balabit",
+    "format": "Per-session CSV files (RDP logs)",
+    "records": 4609929,
+    "train_records": 2253816,
+    "test_records": 2356113,
+    "sessions": 1676,
+    "train_sessions": 65,
+    "test_sessions": 1611,
+    "users": [
+      "user12",
+      "user15",
+      "user16",
+      "user20",
+      "user21",
+      "user23",
+      "user29",
+      "user35",
+      "user7",
+      "user9"
+    ],
+    "columns": [
+      "record timestamp",
+      "client timestamp",
+      "button",
+      "state",
+      "x",
+      "y"
+    ],
+    "missing_values_train": 0,
+    "duplicate_rows_train": 17419,
+    "public_labels_distribution": {
+      "0": 411,
+      "1": 405
+    },
+    "label_semantics": "Behavioural authentication (is_illegal=1 means another human imposter, NOT a bot)",
+    "timestamp_unit": "seconds (elapsed since session start)",
+    "compatibility": "Auxiliary human mouse baseline / false-positive verification; NOT directly mergeable as bot labels; ~9 Hz RDP sampling vs 60 Hz browser sampling."
+  },
+  "cmu_keystroke": {
+    "available": true,
+    "name": "CMU Keystroke Dynamics Benchmark (DSL-StrongPasswordData)",
+    "path": "/home/vml24ad039/Downloads/Ap/datasets/raw/cmu_keystroke/DSL-StrongPasswordData.csv",
+    "format": "CSV",
+    "records": 20400,
+    "subjects": 51,
+    "sessions": 408,
+    "columns": [
+      "subject",
+      "sessionIndex",
+      "rep",
+      "H.period",
+      "DD.period.t",
+      "UD.period.t",
+      "H.t",
+      "DD.t.i",
+      "UD.t.i",
+      "H.i",
+      "DD.i.e",
+      "UD.i.e",
+      "H.e",
+      "DD.e.five",
+      "UD.e.five",
+      "H.five",
+      "DD.five.Shift.r",
+      "UD.five.Shift.r",
+      "H.Shift.r",
+      "DD.Shift.r.o",
+      "UD.Shift.r.o",
+      "H.o",
+      "DD.o.a",
+      "UD.o.a",
+      "H.a",
+      "DD.a.n",
+      "UD.a.n",
+      "H.n",
+      "DD.n.l",
+      "UD.n.l",
+      "H.l",
+      "DD.l.Return",
+      "UD.l.Return",
+      "H.Return"
+    ],
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "label_semantics": "Human-only keystroke authentication dataset (51 human subjects typing '.tie5Roanl'; no bot samples)",
+    "timestamp_unit": "seconds (H.*, DD.*, UD.* timing vectors)",
+    "compatibility": "Auxiliary human keystroke distribution & false-positive benchmark; NOT directly mergeable as bot labels."
+  },
+  "becaptcha_mouse": {
+    "available": false,
+    "repo_cloned": true,
+    "name": "BeCAPTCHA-Mouse Benchmark",
+    "path": "/home/vml24ad039/Downloads/Ap/datasets/raw/becaptcha_mouse",
+    "reason": "Repository contains README and figures only; raw DB_GAN/DB_fnc trajectory archives require a signed institutional license agreement emailed to atvs@uam.es."
+  },
+  "remouse": {
+    "available": false,
+    "name": "ReMouse Dataset",
+    "path": "/home/vml24ad039/Downloads/Ap/datasets/raw/remouse",
+    "reason": "Not present in workspace and not hosted for direct unauthenticated download (requires direct request to York University authors)."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "selected_model": "LogisticRegression",
+  "feature_names": [
+    "centered_mouse_gated",
+    "centered_keyboard_gated",
+    "centered_browser_gated",
+    "centered_anomaly_gated"
+  ],
+  "learned_logistic_weights": {
+    "mouse_weight": 5.262480735778809,
+    "keyboard_weight": 5.231666564941406,
+    "browser_weight": 5.8129401206970215,
+    "anomaly_weight": 0.09365098178386688
+  },
+  "trust_thresholds": {
+    "trusted_min": 80.0,
+    "suspicious_min": 40.0,
+    "block_max_trust": 39.99,
+    "min_confidence_to_block": 0.6,
+    "min_observations_to_block": 2
+  },
+  "cv_comparison": {
+    "logistic_regression": {
+      "oof_log_loss": 0.07227002728543408,
+      "oof_auc": 1.0
+    },
+    "mlp_classifier": {
+      "oof_log_loss": 0.014255873131735732,
+      "oof_auc": 1.0
+    }
+  }
+}

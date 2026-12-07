@@ -1,0 +1,23 @@
+{
+  "features": [
+    "key_press_duration_mean",
+    "key_press_duration_std",
+    "key_press_duration_cv",
+    "key_press_duration_iqr",
+    "key_release_interval_mean",
+    "key_release_interval_std",
+    "inter_key_interval_mean",
+    "inter_key_interval_std",
+    "inter_key_interval_cv",
+    "inter_key_interval_median",
+    "typing_speed_kps",
+    "pause_count",
+    "pause_duration_mean",
+    "pause_ratio",
+    "typing_rhythm_autocorr",
+    "timing_variability"
+  ],
+  "window_events": 24,
+  "stride": 6,
+  "scaler_type": "StandardScaler"
+}
