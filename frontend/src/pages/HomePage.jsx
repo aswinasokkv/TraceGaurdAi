@@ -18,6 +18,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
+import MoneyGrowthChart from '../components/MoneyGrowthChart';
 
 const CURRENCIES = {
   USD: { flag: '🇺🇸', balance: '$92,142.10', symbol: '$' },
@@ -555,6 +556,13 @@ export default function HomePage() {
             </div>
           </section>
         </div>
+
+        {/* Row 3: Live Increasing Money Value Market Graph */}
+        <MoneyGrowthChart
+          title="Money Value & Portfolio Growth"
+          subtitle="Real-time asset & cash appreciation"
+          multiplier={1}
+        />
       </div>
     </div>
   );

@@ -7,28 +7,8 @@ import {
   Lock,
   Plus,
   ShieldCheck,
-  TrendingUp,
 } from 'lucide-react';
-import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-
-const PORTFOLIO_SERIES = {
-  '6M': [
-    { m: 'Nov', v: 118400 },
-    { m: 'Dec', v: 123900 },
-    { m: 'Jan', v: 128100 },
-    { m: 'Feb', v: 132600 },
-    { m: 'Mar', v: 137200 },
-    { m: 'Apr', v: 142800 },
-  ],
-  '1Y': [
-    { m: 'May', v: 98000 },
-    { m: 'Jul', v: 105400 },
-    { m: 'Sep', v: 112900 },
-    { m: 'Nov', v: 118400 },
-    { m: 'Jan', v: 128100 },
-    { m: 'Apr', v: 142800 },
-  ],
-};
+import MoneyGrowthChart from '../components/MoneyGrowthChart';
 
 const HOLDINGS = [
   { ticker: 'USTB', name: 'US Treasury Yield Reserve', apy: '4.65% APY', value: '$68,400.00', share: 48, change: '+0.38%' },
@@ -38,7 +18,6 @@ const HOLDINGS = [
 ];
 
 export default function WealthPage() {
-  const [range, setRange] = useState('6M');
   const [notice, setNotice] = useState('');
 
   const handleAllocate = (ticker) => {
@@ -57,74 +36,13 @@ export default function WealthPage() {
 
         <div className="grid lg:grid-cols-12 gap-5">
           {/* Total Wealth Growth Card */}
-          <section className="lg:col-span-8 bank-card rounded-[28px] p-6 sm:p-7 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-full bg-slate-100 text-[#103b1d] flex items-center justify-center">
-                  <TrendingUp className="w-5 h-5 animate-gentle-pulse" />
-                </div>
-                <div>
-                  <div className="text-xs font-medium text-slate-400">Net Wealth Portfolio</div>
-                  <h1 className="text-lg font-semibold text-slate-900">Treasury & Asset Growth</h1>
-                </div>
-              </div>
-
-              <div className="inline-flex items-center p-1 rounded-full bg-slate-100 border border-slate-200/80">
-                {['6M', '1Y'].map((r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() => setRange(r)}
-                    className={`px-3.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
-                      range === r ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
-                    }`}
-                  >
-                    {r}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-baseline gap-3">
-              <span className="text-4xl font-semibold tracking-tight text-slate-950 tabular-nums">
-                $142,800.00
-              </span>
-              <span className="px-2.5 py-1 rounded-full bg-[#b4f15f]/60 text-[#103b1d] text-xs font-semibold">
-                +20.6% ({range})
-              </span>
-            </div>
-
-            <div className="h-56 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={PORTFOLIO_SERIES[range]}>
-                  <defs>
-                    <linearGradient id="limeWealth" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#a8ed57" stopOpacity={0.65} />
-                      <stop offset="95%" stopColor="#a8ed57" stopOpacity={0.05} />
-                    </linearGradient>
-                  </defs>
-                  <XAxis dataKey="m" stroke="#94a3b8" fontSize={12} tickLine={false} axisLine={false} />
-                  <YAxis hide domain={['dataMin - 10000', 'dataMax + 5000']} />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: '#ffffff',
-                      borderRadius: '16px',
-                      borderColor: '#e2e8f0',
-                      fontSize: '12px',
-                    }}
-                    formatter={(v) => [`$${Number(v).toLocaleString()}`, 'Portfolio']}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="v"
-                    stroke="#103b1d"
-                    strokeWidth={2.5}
-                    fill="url(#limeWealth)"
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          </section>
+          <div className="lg:col-span-8">
+            <MoneyGrowthChart
+              title="Treasury & Equity Market Growth"
+              subtitle="Live portfolio valuation"
+              multiplier={1.55}
+            />
+          </div>
 
           {/* Lime Vault Shortcut Card */}
           <section className="lg:col-span-4 lime-reward-card rounded-[28px] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">

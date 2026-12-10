@@ -7,6 +7,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
+import MoneyGrowthChart from '../components/MoneyGrowthChart';
 
 const FX_RATES = {
   USD: 1,
@@ -165,6 +166,13 @@ export default function ToolsPage() {
             </div>
           </section>
         </div>
+
+        <MoneyGrowthChart
+          title="USD / Treasury Index Performance"
+          subtitle="Live market benchmark"
+          multiplier={1.1}
+          compact
+        />
 
         {/* Security Architecture Card */}
         <section className="bank-card rounded-[28px] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

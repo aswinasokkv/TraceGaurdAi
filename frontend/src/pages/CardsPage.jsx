@@ -10,6 +10,7 @@ import {
   Sparkles,
   Wifi,
 } from 'lucide-react';
+import MoneyGrowthChart from '../components/MoneyGrowthChart';
 
 export default function CardsPage() {
   const [frozen, setFrozen] = useState(false);
@@ -212,6 +213,13 @@ export default function CardsPage() {
             </div>
           </section>
         </div>
+
+        <MoneyGrowthChart
+          title="Card Cashback & Rewards Value"
+          subtitle="Live 3.0% rewards compounding"
+          multiplier={0.132}
+          compact
+        />
       </div>
     </div>
   );
