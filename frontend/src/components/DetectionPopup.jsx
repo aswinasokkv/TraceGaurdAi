@@ -27,6 +27,7 @@ export default function DetectionPopup({ sessionState }) {
 
     const isHuman =
       !isBot &&
+      !sessionState?.is_simulated_bot &&
       status === 'ACTIVE' &&
       (action === 'ALLOW' ||
         (trust !== undefined &&

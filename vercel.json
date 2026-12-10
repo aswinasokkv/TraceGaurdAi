@@ -10,7 +10,7 @@
       "framework": "vite",
       "rewrites": [
         {
-          "source": "/(.*)",
+          "source": "/((?!blocked\\.html).*)",
           "destination": "/index.html"
         }
       ]

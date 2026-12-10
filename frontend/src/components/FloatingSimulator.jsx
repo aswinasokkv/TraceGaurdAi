@@ -34,13 +34,22 @@ function setReactInputValue(el, value) {
 function buildCursorSegment(profileId, from, to, steps, startTs) {
   const pts = [];
   let t = startTs;
+  // Ensure bot sweep reaches canonical ~10-12 px/step kinematics across both mobile and desktop screens
+  const rawDx = to.x - from.x;
+  const rawDy = to.y - from.y;
+  const rawDist = Math.hypot(rawDx, rawDy);
+  const minDist = steps * 11.0;
+  const scale = rawDist > 1 && rawDist < minDist ? minDist / rawDist : 1;
+  const endX = from.x + rawDx * scale;
+  const endY = from.y + rawDy * scale;
+
   if (profileId === 'bezier') {
-    const p1 = { x: from.x + (to.x - from.x) * 0.25 + 90, y: from.y - 95 };
-    const p2 = { x: from.x + (to.x - from.x) * 0.75 - 80, y: to.y + 85 };
+    const p1 = { x: from.x + (endX - from.x) * 0.25 + 90, y: from.y - 95 };
+    const p2 = { x: from.x + (endX - from.x) * 0.75 - 80, y: endY + 85 };
     for (let i = 0; i < steps; i++) {
       const u = i / Math.max(steps - 1, 1);
-      const x = (1 - u) ** 3 * from.x + 3 * (1 - u) ** 2 * u * p1.x + 3 * (1 - u) * u ** 2 * p2.x + u ** 3 * to.x;
-      const y = (1 - u) ** 3 * from.y + 3 * (1 - u) ** 2 * u * p1.y + 3 * (1 - u) * u ** 2 * p2.y + u ** 3 * to.y;
+      const x = (1 - u) ** 3 * from.x + 3 * (1 - u) ** 2 * u * p1.x + 3 * (1 - u) * u ** 2 * p2.x + u ** 3 * endX;
+      const y = (1 - u) ** 3 * from.y + 3 * (1 - u) ** 2 * u * p1.y + 3 * (1 - u) * u ** 2 * p2.y + u ** 3 * endY;
       t += 16.6;
       pts.push({
         modality: 'mouse',
@@ -58,8 +67,8 @@ function buildCursorSegment(profileId, from, to, steps, startTs) {
         modality: 'mouse',
         event_type: 'mousemove',
         timestamp: Math.round(t * 10) / 10,
-        x_position: Math.round((from.x + (to.x - from.x) * u + (Math.random() - 0.5) * 12) * 10) / 10,
-        y_position: Math.round((from.y + (to.y - from.y) * u + (Math.random() - 0.5) * 12) * 10) / 10,
+        x_position: Math.round((from.x + (endX - from.x) * u + (Math.random() - 0.5) * 12) * 10) / 10,
+        y_position: Math.round((from.y + (endY - from.y) * u + (Math.random() - 0.5) * 12) * 10) / 10,
       });
     }
   } else {
@@ -70,8 +79,8 @@ function buildCursorSegment(profileId, from, to, steps, startTs) {
         modality: 'mouse',
         event_type: 'mousemove',
         timestamp: Math.round(t * 10) / 10,
-        x_position: Math.round((from.x + (to.x - from.x) * u) * 10) / 10,
-        y_position: Math.round((from.y + (to.y - from.y) * u) * 10) / 10,
+        x_position: Math.round((from.x + (endX - from.x) * u) * 10) / 10,
+        y_position: Math.round((from.y + (endY - from.y) * u) * 10) / 10,
       });
     }
   }
@@ -124,11 +133,15 @@ export default function FloatingSimulator({ sessionState }) {
 
   const animatePts = async (pts) => {
     const stride = Math.max(1, Math.floor(pts.length / 24));
+    const maxX = Math.max(24, window.innerWidth - 28);
+    const maxY = Math.max(24, window.innerHeight - 28);
     for (let i = 0; i < pts.length; i += stride) {
       if (cancelRef.current) return;
       const p = pts[i];
-      setCursor({ x: p.x_position, y: p.y_position });
-      setTrail((prev) => [...prev.slice(-55), { x: p.x_position, y: p.y_position }]);
+      const vx = Math.max(12, Math.min(maxX, p.x_position));
+      const vy = Math.max(12, Math.min(maxY, p.y_position));
+      setCursor({ x: vx, y: vy });
+      setTrail((prev) => [...prev.slice(-55), { x: vx, y: vy }]);
       await sleep(22);
     }
   };
@@ -167,9 +180,9 @@ export default function FloatingSimulator({ sessionState }) {
 
       let ts = 100;
       const obs1 = [];
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const seg1 = buildCursorSegment(selectedProfile, { x: w * 0.25, y: h * 0.3 }, { x: w * 0.62, y: h * 0.55 }, 65, ts);
+      const w = Math.max(320, window.innerWidth);
+      const h = Math.max(520, window.innerHeight);
+      const seg1 = buildCursorSegment(selectedProfile, { x: 24, y: h * 0.22 }, { x: w - 24, y: h * 0.68 }, 65, ts);
       ts = seg1.endTs;
       obs1.push(...seg1.pts);
       await animatePts(seg1.pts);
@@ -200,6 +213,7 @@ export default function FloatingSimulator({ sessionState }) {
           session_id: r1.session_id,
           status: r1.session_status,
           prediction_seq: behaviourTracker.predictionSeq,
+          is_simulated_bot: true,
           ...r1.prediction,
         });
       }
@@ -220,7 +234,7 @@ export default function FloatingSimulator({ sessionState }) {
 
       const obs2 = [];
       const uTarget = { x: uRect.left + uRect.width * 0.5, y: uRect.top + uRect.height * 0.5 };
-      const segU = buildCursorSegment(selectedProfile, { x: 80, y: 120 }, uTarget, 55, ts);
+      const segU = buildCursorSegment(selectedProfile, { x: 24, y: 110 }, uTarget, 60, ts);
       ts = segU.endTs;
       obs2.push(...segU.pts);
       await animatePts(segU.pts);
@@ -273,7 +287,7 @@ export default function FloatingSimulator({ sessionState }) {
       // Move cursor to Sign In button & evaluate Observation #2
       setStepText('3/4 · Submitting & evaluating behaviour with AI...');
       const bTarget = { x: bRect.left + bRect.width * 0.5, y: bRect.top + bRect.height * 0.5 };
-      const segB = buildCursorSegment(selectedProfile, { x: 140, y: 220 }, bTarget, 60, ts);
+      const segB = buildCursorSegment(selectedProfile, { x: 28, y: 200 }, bTarget, 60, ts);
       ts = segB.endTs;
       obs2.push(...segB.pts);
       await animatePts(segB.pts);
@@ -291,6 +305,7 @@ export default function FloatingSimulator({ sessionState }) {
           session_id: r2.session_id,
           status: r2.session_status,
           prediction_seq: behaviourTracker.predictionSeq,
+          is_simulated_bot: true,
           ...r2.prediction,
         });
       }

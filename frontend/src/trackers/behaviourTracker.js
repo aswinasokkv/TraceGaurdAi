@@ -127,6 +127,7 @@ class BehaviourTracker {
       modalities_observed: null,
       human_probability: undefined,
       bot_probability: undefined,
+      is_simulated_bot: false,
     });
     return res;
   }
