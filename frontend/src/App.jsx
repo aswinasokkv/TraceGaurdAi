@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import Navbar from './components/Navbar';
 import FloatingSimulator from './components/FloatingSimulator';
 import AccessRestricted from './components/AccessRestricted';
+import DetectionPopup from './components/DetectionPopup';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import LoginPage from './pages/LoginPage';
@@ -41,6 +42,8 @@ function AppShell() {
       }`}
     >
       <Navbar user={user} setUser={setUser} sessionState={sessionState} />
+
+      {!isAdminRoute && <DetectionPopup sessionState={sessionState} />}
 
       {/* Entire-page lockdown overlay when a bot session is detected */}
       {isSiteBlocked && (

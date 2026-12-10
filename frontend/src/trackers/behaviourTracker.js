@@ -30,11 +30,13 @@ class BehaviourTracker {
     this.flushTimer = null;
     this.paused = false;
     this.listeners = new Set();
+    this.predictionSeq = 0;
     this.lastStatus = {
       session_id: null,
       status: 'ACTIVE',
       trust_score: 85.0,
       risk_category: 'TRUSTED_HUMAN',
+      prediction_seq: 0,
     };
   }
 
@@ -67,6 +69,10 @@ class BehaviourTracker {
       trust_score: res.trust_score,
       risk_category: res.risk_category,
       detection_reason: '',
+      security_action: null,
+      modalities_observed: null,
+      human_probability: undefined,
+      bot_probability: undefined,
     });
     return res;
   }
@@ -248,9 +254,11 @@ class BehaviourTracker {
     try {
       const res = await api.sendBehaviourEvents(batch, batch.length >= 8);
       if (res.prediction) {
+        this.predictionSeq += 1;
         this.notify({
           session_id: res.session_id,
           status: res.session_status,
+          prediction_seq: this.predictionSeq,
           ...res.prediction,
         });
       } else {
@@ -258,10 +266,12 @@ class BehaviourTracker {
       }
     } catch (err) {
       if (err.status === 403) {
+        this.predictionSeq += 1;
         this.notify({
           status: 'BLOCKED',
           risk_category: 'HIGH_RISK',
           security_action: 'BLOCK',
+          prediction_seq: this.predictionSeq,
         });
       }
     }

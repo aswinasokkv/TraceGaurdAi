@@ -8,18 +8,16 @@ import {
   MousePointer2,
   Play,
   Square,
-  UserCheck,
 } from 'lucide-react';
 import { api, getSessionCredentials, setSessionCredentials } from '../services/api';
 import { behaviourTracker } from '../trackers/behaviourTracker';
 
 const PROFILES = [
-  { id: 'straight_line', label: 'Straight-Line Bot', kind: 'bot', user: 'bot_harvest_01', pass: 'AutoPass#99' },
-  { id: 'bezier', label: 'Bezier Curve Bot', kind: 'bot', user: 'bezier_agent_7', pass: 'ScriptKey#42' },
-  { id: 'random_jitter', label: 'Random Jitter Bot', kind: 'bot', user: 'jitter_bot_12', pass: 'NoisePass#11' },
-  { id: 'automated_keyboard', label: 'Credential-Stuffing Bot', kind: 'bot', user: 'cred_stuff_402', pass: 'VaultSweep#1' },
-  { id: 'rapid_click', label: 'Rapid Click Bot', kind: 'bot', user: 'rapid_click_9', pass: 'FastClick#88' },
-  { id: 'human', label: 'Organic Human Customer', kind: 'human', user: 'analyst', pass: 'TraceGuardUser!2026' },
+  { id: 'straight_line', label: 'Straight-Line Bot', user: 'bot_harvest_01', pass: 'AutoPass#99' },
+  { id: 'bezier', label: 'Bezier Curve Bot', user: 'bezier_agent_7', pass: 'ScriptKey#42' },
+  { id: 'random_jitter', label: 'Random Jitter Bot', user: 'jitter_bot_12', pass: 'NoisePass#11' },
+  { id: 'automated_keyboard', label: 'Credential-Stuffing Bot', user: 'cred_stuff_402', pass: 'VaultSweep#1' },
+  { id: 'rapid_click', label: 'Rapid Click Bot', user: 'rapid_click_9', pass: 'FastClick#88' },
 ];
 
 function sleep(ms) {
@@ -33,39 +31,10 @@ function setReactInputValue(el, value) {
   el.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
-function randNormal() {
-  const u = Math.max(1e-6, Math.random());
-  const v = Math.random();
-  return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
-}
-
 function buildCursorSegment(profileId, from, to, steps, startTs) {
   const pts = [];
   let t = startTs;
-  if (profileId === 'human') {
-    let x = from.x;
-    let y = from.y;
-    let vx = 3.5;
-    let vy = 1.5;
-    for (let i = 0; i < steps; i++) {
-      let dt = 14 + Math.random() * 10;
-      if (i === Math.floor(steps * 0.35) || i === Math.floor(steps * 0.72)) {
-        dt += 180 + Math.random() * 160;
-      }
-      t += dt;
-      vx = 0.72 * vx + 0.045 * (to.x - x) + randNormal() * 2.8 + 1.6 * Math.sin(i * 0.15);
-      vy = 0.72 * vy + 0.045 * (to.y - y) + randNormal() * 2.5 + 1.3 * Math.cos(i * 0.12);
-      x += vx;
-      y += vy;
-      pts.push({
-        modality: 'mouse',
-        event_type: 'mousemove',
-        timestamp: Math.round(t * 10) / 10,
-        x_position: Math.round(x * 10) / 10,
-        y_position: Math.round(y * 10) / 10,
-      });
-    }
-  } else if (profileId === 'bezier') {
+  if (profileId === 'bezier') {
     const p1 = { x: from.x + (to.x - from.x) * 0.25 + 90, y: from.y - 95 };
     const p2 = { x: from.x + (to.x - from.x) * 0.75 - 80, y: to.y + 85 };
     for (let i = 0; i < steps; i++) {
@@ -109,25 +78,24 @@ function buildCursorSegment(profileId, from, to, steps, startTs) {
   return { pts, endTs: t };
 }
 
-function buildTypingEvents(profileId, text, startTs) {
+function buildTypingEvents(text, startTs) {
   const events = [];
   let t = startTs;
   for (let i = 0; i < text.length; i++) {
-    let iki = profileId === 'human' ? 130 + Math.random() * 210 : 160;
-    if (profileId === 'human' && i === Math.floor(text.length / 2)) iki += 360 + Math.random() * 240;
-    const hold = profileId === 'human' ? 70 + Math.random() * 95 : 65;
+    const iki = 160;
+    const hold = 65;
     t += iki;
     events.push({
       modality: 'keyboard',
       event_type: 'keydown',
       timestamp: Math.round(t * 10) / 10,
-      key_interval: i > 0 ? Math.round(iki * 10) / 10 : null,
+      key_interval: i > 0 ? iki : null,
     });
     events.push({
       modality: 'keyboard',
       event_type: 'keyup',
       timestamp: Math.round((t + hold) * 10) / 10,
-      key_hold_duration: Math.round(hold * 10) / 10,
+      key_hold_duration: hold,
     });
     t += hold;
   }
@@ -179,7 +147,6 @@ export default function FloatingSimulator({ sessionState }) {
     setTrail([]);
 
     const meta = PROFILES.find((p) => p.id === selectedProfile) || PROFILES[0];
-    const isHuman = meta.kind === 'human';
 
     try {
       behaviourTracker.setPaused(true);
@@ -213,13 +180,13 @@ export default function FloatingSimulator({ sessionState }) {
       for (const yTarget of scrollStops) {
         if (cancelRef.current) return;
         window.scrollTo({ top: yTarget, behavior: 'smooth' });
-        ts += isHuman ? 170 + Math.random() * 110 : 85;
+        ts += 85;
         obs1.push({
           modality: 'browser',
           event_type: 'scroll',
           timestamp: Math.round(ts * 10) / 10,
           scroll_delta_y: yTarget,
-          scroll_speed: isHuman ? 210 + Math.random() * 80 : 520,
+          scroll_speed: 520,
         });
         await sleep(230);
       }
@@ -228,7 +195,13 @@ export default function FloatingSimulator({ sessionState }) {
       const r1 = await api.sendBehaviourEvents(obs1, true);
       if (cancelRef.current) return;
       if (r1.prediction) {
-        behaviourTracker.notify({ session_id: r1.session_id, status: r1.session_status, ...r1.prediction });
+        behaviourTracker.predictionSeq += 1;
+        behaviourTracker.notify({
+          session_id: r1.session_id,
+          status: r1.session_status,
+          prediction_seq: behaviourTracker.predictionSeq,
+          ...r1.prediction,
+        });
       }
 
       // 2. Navigate to Online Banking Login & enter details into the REAL form inputs
@@ -258,13 +231,13 @@ export default function FloatingSimulator({ sessionState }) {
       obs2.push({ modality: 'mouse', event_type: 'click', timestamp: Math.round(ts * 10) / 10, x_position: uTarget.x, y_position: uTarget.y });
       obs2.push({ modality: 'browser', event_type: 'form_interaction', timestamp: Math.round(ts * 10) / 10, element_type: 'input' });
 
-      const kbU = buildTypingEvents(selectedProfile, meta.user, ts);
+      const kbU = buildTypingEvents(meta.user, ts);
       ts = kbU.endTs;
       obs2.push(...kbU.events);
       for (let i = 1; i <= meta.user.length; i++) {
         if (cancelRef.current) return;
         setReactInputValue(userInput, meta.user.slice(0, i));
-        await sleep(isHuman ? 55 + Math.random() * 45 : 28);
+        await sleep(28);
       }
 
       // Move to Password input & type visually
@@ -280,13 +253,13 @@ export default function FloatingSimulator({ sessionState }) {
       obs2.push({ modality: 'mouse', event_type: 'click', timestamp: Math.round(ts * 10) / 10, x_position: pTarget.x, y_position: pTarget.y });
       obs2.push({ modality: 'browser', event_type: 'form_interaction', timestamp: Math.round(ts * 10) / 10, element_type: 'input' });
 
-      const kbP = buildTypingEvents(selectedProfile, meta.pass, ts);
+      const kbP = buildTypingEvents(meta.pass, ts);
       ts = kbP.endTs;
       obs2.push(...kbP.events);
       for (let i = 1; i <= meta.pass.length; i++) {
         if (cancelRef.current) return;
         setReactInputValue(passInput, meta.pass.slice(0, i));
-        await sleep(isHuman ? 55 + Math.random() * 45 : 28);
+        await sleep(28);
       }
 
       if (selectedProfile === 'rapid_click') {
@@ -313,9 +286,11 @@ export default function FloatingSimulator({ sessionState }) {
       const r2 = await api.sendBehaviourEvents(obs2, true);
       if (cancelRef.current) return;
       if (r2.prediction) {
+        behaviourTracker.predictionSeq += 1;
         behaviourTracker.notify({
           session_id: r2.session_id,
           status: r2.session_status,
+          prediction_seq: behaviourTracker.predictionSeq,
           ...r2.prediction,
         });
       }
@@ -325,17 +300,19 @@ export default function FloatingSimulator({ sessionState }) {
       setTrail([]);
 
       if (r2.session_status === 'BLOCKED') {
-        setStepText(`BLOCKED (${r2.prediction?.trust_score} trust) — Page locked!`);
+        setStepText(`BLOCKED (${r2.prediction?.trust_score} trust) — Bot detected!`);
       } else {
         navigate('/resources');
-        setStepText(`Verified Human (${r2.prediction?.trust_score} trust) — Bank Vault open!`);
+        setStepText(`Evaluation complete (${r2.prediction?.trust_score} trust)`);
       }
     } catch (err) {
       if (err.status === 403) {
+        behaviourTracker.predictionSeq += 1;
         behaviourTracker.notify({
           status: 'BLOCKED',
           risk_category: 'HIGH_RISK',
           security_action: 'BLOCK',
+          prediction_seq: behaviourTracker.predictionSeq,
         });
       } else {
         setStepText(err.message || 'Simulation interrupted');
@@ -357,7 +334,7 @@ export default function FloatingSimulator({ sessionState }) {
             {trail.length > 1 && (
               <polyline
                 fill="none"
-                stroke={selectedProfile === 'human' ? '#10b981' : '#e11d48'}
+                stroke="#e11d48"
                 strokeWidth="2.5"
                 strokeOpacity="0.75"
                 points={trail.map((p) => `${p.x},${p.y}`).join(' ')}
@@ -368,13 +345,7 @@ export default function FloatingSimulator({ sessionState }) {
             className="absolute transition-transform duration-75"
             style={{ left: `${cursor.x}px`, top: `${cursor.y}px`, transform: 'translate(-4px, -4px)' }}
           >
-            <div
-              className={`w-7 h-7 rounded-full flex items-center justify-center shadow-lg ${
-                selectedProfile === 'human'
-                  ? 'bg-emerald-500/25 ring-2 ring-emerald-500 text-emerald-700'
-                  : 'bg-rose-500/25 ring-2 ring-rose-500 text-rose-700'
-              }`}
-            >
+            <div className="w-7 h-7 rounded-full flex items-center justify-center shadow-lg bg-rose-500/25 ring-2 ring-rose-500 text-rose-700">
               <MousePointer2 className="w-4 h-4" />
             </div>
           </div>
@@ -386,7 +357,7 @@ export default function FloatingSimulator({ sessionState }) {
         <div className="px-4 py-2.5 bg-gradient-to-r from-[#0284c7] to-[#0ea5e9] text-white flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-bold">
             <Activity className="w-4 h-4" />
-            Live Bot vs Human Simulator
+            Live Bot Attack Simulator
           </div>
           <button
             type="button"
@@ -409,7 +380,7 @@ export default function FloatingSimulator({ sessionState }) {
 
             <div className="space-y-1">
               <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                Select Behaviour Profile
+                Select Bot Profile
               </label>
               <select
                 disabled={running}
@@ -419,7 +390,7 @@ export default function FloatingSimulator({ sessionState }) {
               >
                 {PROFILES.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.kind === 'bot' ? '🤖' : '🧑'} {p.label}
+                    🤖 {p.label}
                   </option>
                 ))}
               </select>
@@ -436,8 +407,8 @@ export default function FloatingSimulator({ sessionState }) {
                 onClick={runOnPageSimulation}
                 className="flex-1 py-2 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
               >
-                {selectedProfile === 'human' ? <UserCheck className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
-                {running ? 'Simulating...' : 'Play on Page'}
+                <Bot className="w-3.5 h-3.5" />
+                {running ? 'Simulating...' : 'Play Bot on Page'}
               </button>
               {running && (
                 <button
