@@ -13,6 +13,7 @@ Supabase Storage (`config.supabase_models_url`) into `/tmp/trained_models`.
 import json
 import os
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -80,6 +81,12 @@ class ModelManager:
         tmp_path.replace(path)
         return path
 
+    def _ensure_artifact_safe(self, filename: str) -> None:
+        try:
+            self._ensure_artifact(filename)
+        except Exception:
+            pass
+
     def check_availability(self) -> Dict[str, Dict[str, Any]]:
         status: Dict[str, Dict[str, Any]] = {}
         for key, filename in REQUIRED_ARTIFACTS.items():
@@ -100,6 +107,12 @@ class ModelManager:
         self.configs.clear()
         self.errors.clear()
 
+        all_files = list(REQUIRED_ARTIFACTS.values()) + list(CONFIG_ARTIFACTS.values())
+        missing = [fn for fn in all_files if not (self.models_dir / fn).exists()]
+        if missing and config.supabase_models_url:
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                list(pool.map(lambda fn: self._ensure_artifact_safe(fn), missing))
+
         for key, filename in REQUIRED_ARTIFACTS.items():
             try:
                 path = self._ensure_artifact(filename)
@@ -113,15 +126,16 @@ class ModelManager:
                 if filename.endswith(".keras"):
                     self.models[key] = _load_keras_model(path)
                 else:
-                    self.models[key] = joblib.load(path)
+                    loaded_obj = joblib.load(path)
+                    # Guard cross-version LogisticRegression pickles (sklearn >=1.8 dropped multi_class)
+                    if hasattr(loaded_obj, "coef_") and not hasattr(loaded_obj, "multi_class"):
+                        loaded_obj.multi_class = "auto"
+                    self.models[key] = loaded_obj
             except Exception as exc:
                 self.errors[key] = f"Failed to load {filename}: {exc}"
 
         for key, filename in CONFIG_ARTIFACTS.items():
-            try:
-                path = self._ensure_artifact(filename)
-            except Exception:
-                path = self.models_dir / filename
+            path = self.models_dir / filename
             if path.exists():
                 try:
                     self.configs[key] = json.loads(path.read_text())

@@ -86,10 +86,13 @@ router = APIRouter()
 
 
 @router.get("/api/health")
-def health_check():
+def health_check(request: Request):
+    startup_error = getattr(request.app.state, "startup_error", None)
     return {
-        "status": "ok",
+        "status": "degraded" if (startup_error or model_manager.errors) else "ok",
         "models_loaded": model_manager.loaded,
+        "model_errors": model_manager.errors or None,
+        "startup_error": startup_error,
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
 

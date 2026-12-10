@@ -3,6 +3,7 @@ TRACEGUARD FastAPI Backend Application (`backend/app/main.py`).
 """
 
 import sys
+import types
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -16,6 +17,18 @@ if str(_BACKEND_ROOT) not in sys.path:
 if (_REPO_ROOT / "core").exists() and str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+# Ensure "backend" and "backend.app" resolve even when app/main.py is loaded directly by file path (e.g. Vercel)
+if "backend" not in sys.modules:
+    try:
+        import backend  # noqa: F401
+    except ImportError:
+        _backend_pkg = types.ModuleType("backend")
+        _backend_pkg.__path__ = [str(_BACKEND_ROOT)]
+        sys.modules["backend"] = _backend_pkg
+if "backend.app" not in sys.modules:
+    import app as _local_app_pkg  # noqa: E402
+    sys.modules["backend.app"] = _local_app_pkg
+
 from backend.app.api.routes import router
 from backend.app.database.db import SessionLocal, init_db
 from backend.app.services.session_service import purge_expired_records, seed_initial_data
@@ -25,14 +38,21 @@ from core.system_config import config
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    init_db()
-    model_manager.load_all()
-    db = SessionLocal()
+    app.state.startup_error = None
     try:
-        seed_initial_data(db)
-        purge_expired_records(db)
-    finally:
-        db.close()
+        init_db()
+    except Exception as exc:
+        app.state.startup_error = f"Database init failed: {exc}"
+    model_manager.load_all()
+    if app.state.startup_error is None:
+        db = SessionLocal()
+        try:
+            seed_initial_data(db)
+            purge_expired_records(db)
+        except Exception as exc:
+            app.state.startup_error = f"Database seed failed: {exc}"
+        finally:
+            db.close()
     yield
 
 
