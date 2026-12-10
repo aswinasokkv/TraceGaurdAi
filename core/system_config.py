@@ -42,7 +42,19 @@ class SystemConfig:
     root_dir: Path = ROOT_DIR
     dataset_custom_csv: Path = ROOT_DIR / "traceguard_all_raw_all.csv"
     datasets_dir: Path = ROOT_DIR / "datasets"
-    models_dir: Path = ROOT_DIR / "trained_models"
+    # Models directory (falls back to /tmp/trained_models on serverless if local models aren't bundled)
+    models_dir: Path = Path(
+        os.getenv(
+            "TG_MODELS_DIR",
+            str(ROOT_DIR / "trained_models")
+            if (ROOT_DIR / "trained_models").exists()
+            else "/tmp/trained_models",
+        )
+    )
+    supabase_models_url: str = os.getenv(
+        "SUPABASE_MODELS_URL",
+        "https://wyhhicpmbhzmisdodqda.supabase.co/storage/v1/object/public/traceguard-models",
+    )
     training_dir: Path = ROOT_DIR / "training"
     backend_dir: Path = ROOT_DIR / "backend"
     frontend_dir: Path = ROOT_DIR / "frontend"

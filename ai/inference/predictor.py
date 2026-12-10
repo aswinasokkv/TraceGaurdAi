@@ -24,11 +24,13 @@ from ai.feature_extraction.mouse_features import (
     extract_mouse_summary_features,
 )
 from ai.feature_extraction.session_features import extract_session_features
+from ai.inference.helpers import (
+    BROWSER_SESSION_FEATURE_NAMES,
+    build_fusion_features,
+    isolation_anomaly_to_prob,
+)
 from core.model_manager import ModelManager, model_manager
 from core.system_config import config
-from training.preprocess_browser import BROWSER_SESSION_FEATURE_NAMES
-from training.train_browser_model import isolation_anomaly_to_prob
-from training.train_fusion_model import build_fusion_features
 
 
 @dataclass

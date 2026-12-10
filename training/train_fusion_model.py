@@ -30,36 +30,11 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from training.train_browser_model import isolation_anomaly_to_prob
+from ai.inference.helpers import build_fusion_features, isolation_anomaly_to_prob
 from training.train_mouse_bilstm import build_mouse_bilstm
 
 PROCESSED_DIR = ROOT_DIR / "datasets" / "processed"
 MODELS_DIR = ROOT_DIR / "trained_models"
-
-
-def build_fusion_features(
-    p_mouse: float,
-    p_keyboard: float,
-    p_browser: float,
-    p_anomaly: float,
-    has_mouse: int,
-    has_keyboard: int,
-    has_browser: int,
-) -> np.ndarray:
-    """
-    Centered modality-gated feature vector.
-    When a modality is absent (has_* == 0), its centered contribution is strictly 0.0,
-    preventing false bot penalties when a visitor hasn't typed or scrolled yet.
-    """
-    return np.asarray(
-        [
-            (float(p_mouse) - 0.5) * int(has_mouse),
-            (float(p_keyboard) - 0.5) * int(has_keyboard),
-            (float(p_browser) - 0.5) * int(has_browser),
-            (float(p_anomaly) - 0.5) * int(has_browser),
-        ],
-        dtype=np.float32,
-    )
 
 
 def _load_trainval_arrays():

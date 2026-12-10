@@ -4,18 +4,23 @@ Model Manager (`core/model_manager.py`).
 Loads all trained AI models, scalers, and configurations; verifies artifact
 availability and schema compatibility; exposes loaded models to the inference engine
 and TRACEGUARD_CORE CLI.
+
+In lightweight/serverless runtimes (without TensorFlow or local `trained_models/`),
+loads `mouse_bilstm.keras` via pure-NumPy + h5py and fetches missing artifacts from
+Supabase Storage (`config.supabase_models_url`) into `/tmp/trained_models`.
 """
 
 import json
 import os
+import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 
 import joblib
-import tensorflow as tf
 
+from ai.inference.bilstm_numpy import NumpyMouseBiLSTM
 from core.system_config import config
 
 
@@ -39,6 +44,18 @@ CONFIG_ARTIFACTS = {
 }
 
 
+def _load_keras_model(path: Path) -> Any:
+    """Use TensorFlow locally if available (unless on Vercel), otherwise pure-NumPy + h5py."""
+    if not os.getenv("VERCEL"):
+        try:
+            import tensorflow as tf  # type: ignore
+
+            return tf.keras.models.load_model(path)
+        except ImportError:
+            pass
+    return NumpyMouseBiLSTM.from_keras_file(path)
+
+
 class ModelManager:
     """Singleton-style manager for loading and validating TRACEGUARD AI models."""
 
@@ -48,6 +65,20 @@ class ModelManager:
         self.configs: Dict[str, Any] = {}
         self.loaded: bool = False
         self.errors: Dict[str, str] = {}
+
+    def _ensure_artifact(self, filename: str) -> Path:
+        path = self.models_dir / filename
+        if path.exists():
+            return path
+        base_url = config.supabase_models_url.rstrip("/")
+        if not base_url:
+            return path
+        self.models_dir.mkdir(parents=True, exist_ok=True)
+        url = f"{base_url}/{filename}"
+        tmp_path = path.with_suffix(path.suffix + ".tmp")
+        urllib.request.urlretrieve(url, tmp_path)
+        tmp_path.replace(path)
+        return path
 
     def check_availability(self) -> Dict[str, Dict[str, Any]]:
         status: Dict[str, Dict[str, Any]] = {}
@@ -70,20 +101,27 @@ class ModelManager:
         self.errors.clear()
 
         for key, filename in REQUIRED_ARTIFACTS.items():
-            path = self.models_dir / filename
+            try:
+                path = self._ensure_artifact(filename)
+            except Exception as exc:
+                self.errors[key] = f"Failed to fetch {filename}: {exc}"
+                continue
             if not path.exists():
                 self.errors[key] = f"Missing model artifact: {path}"
                 continue
             try:
                 if filename.endswith(".keras"):
-                    self.models[key] = tf.keras.models.load_model(path)
+                    self.models[key] = _load_keras_model(path)
                 else:
                     self.models[key] = joblib.load(path)
             except Exception as exc:
                 self.errors[key] = f"Failed to load {filename}: {exc}"
 
         for key, filename in CONFIG_ARTIFACTS.items():
-            path = self.models_dir / filename
+            try:
+                path = self._ensure_artifact(filename)
+            except Exception:
+                path = self.models_dir / filename
             if path.exists():
                 try:
                     self.configs[key] = json.loads(path.read_text())
@@ -146,7 +184,10 @@ class ModelManager:
 
     def get_evaluation_metrics(self) -> Dict[str, Any]:
         if "evaluation_metrics" not in self.configs:
-            path = self.models_dir / "evaluation_metrics.json"
+            try:
+                path = self._ensure_artifact("evaluation_metrics.json")
+            except Exception:
+                path = self.models_dir / "evaluation_metrics.json"
             if path.exists():
                 self.configs["evaluation_metrics"] = json.loads(path.read_text())
         return self.configs.get("evaluation_metrics", {})

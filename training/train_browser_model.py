@@ -22,17 +22,10 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from ai.inference.helpers import isolation_anomaly_to_prob
+
 PROCESSED_DIR = ROOT_DIR / "datasets" / "processed"
 MODELS_DIR = ROOT_DIR / "trained_models"
-
-
-def isolation_anomaly_to_prob(iso_model: IsolationForest, X: np.ndarray) -> np.ndarray:
-    """
-    Convert IsolationForest decision_function (higher = more normal/human)
-    to a continuous [0, 1] anomaly score (higher = more anomalous).
-    """
-    raw_scores = iso_model.decision_function(X)
-    return 1.0 / (1.0 + np.exp(4.0 * raw_scores))
 
 
 def train_browser_models() -> dict:

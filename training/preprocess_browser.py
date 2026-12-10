@@ -22,30 +22,12 @@ if str(ROOT_DIR) not in sys.path:
 
 from ai.feature_extraction.browser_features import extract_browser_features
 from ai.feature_extraction.session_features import extract_session_features
+from ai.inference.helpers import BROWSER_SESSION_FEATURE_NAMES
 from ai.preprocessing.session_splitter import create_or_load_session_splits
 
 
 PROCESSED_DIR = ROOT_DIR / "datasets" / "processed"
 MODELS_DIR = ROOT_DIR / "trained_models"
-
-# Generalizable browser + session dynamics feature vector (excludes raw navigation_count,
-# total_interactions, and modality-count ratios so login/form pages aren't penalized)
-BROWSER_SESSION_FEATURE_NAMES = [
-    "click_frequency_hz",
-    "click_interval_mean_ms",
-    "click_interval_std_ms",
-    "click_interval_cv",
-    "scroll_speed_mean",
-    "scroll_speed_std",
-    "scroll_interval_mean_ms",
-    "scroll_interval_cv",
-    "interaction_frequency_hz",
-    "repeated_pattern_score",
-    "event_rate_hz",
-    "repeated_action_ratio",
-    "burstiness_index",
-    "zero_pause_ratio",
-]
 
 
 def extract_combined_browser_session_vector(events: List[Dict]) -> List[float]:
