@@ -50,9 +50,10 @@ class SystemConfig:
     documentation_dir: Path = ROOT_DIR / "documentation"
 
     # Database: PostgreSQL in production via DATABASE_URL, SQLite fallback when Postgres is not running locally
+    # (use /tmp on Vercel serverless where the deployment filesystem is read-only)
     database_url: str = os.getenv(
         "DATABASE_URL",
-        f"sqlite:///{ROOT_DIR / 'traceguard.db'}",
+        "sqlite:////tmp/traceguard.db" if os.getenv("VERCEL") else f"sqlite:///{ROOT_DIR / 'traceguard.db'}",
     )
 
     # Security & JWT
@@ -69,11 +70,35 @@ class SystemConfig:
     backend_host: str = os.getenv("BACKEND_HOST", "127.0.0.1")
     backend_port: int = int(os.getenv("BACKEND_PORT", "8000"))
     frontend_port: int = int(os.getenv("FRONTEND_PORT", "5173"))
+    frontend_url: str = field(
+        default_factory=lambda: (
+            os.getenv("FRONTEND_URL")
+            or (
+                f"https://{os.getenv('VERCEL_PROJECT_PRODUCTION_URL') or os.getenv('VERCEL_URL')}"
+                if (os.getenv("VERCEL_PROJECT_PRODUCTION_URL") or os.getenv("VERCEL_URL"))
+                else f"http://127.0.0.1:{int(os.getenv('FRONTEND_PORT', '5173'))}"
+            )
+        )
+    )
     cors_origins: List[str] = field(
-        default_factory=lambda: os.getenv(
-            "CORS_ORIGINS",
-            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173",
-        ).split(",")
+        default_factory=lambda: (
+            [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
+            if os.getenv("CORS_ORIGINS")
+            else [
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+                "http://localhost:4173",
+                "http://127.0.0.1:4173",
+                *[
+                    f"https://{host}"
+                    for host in (
+                        os.getenv("VERCEL_URL"),
+                        os.getenv("VERCEL_PROJECT_PRODUCTION_URL"),
+                    )
+                    if host
+                ],
+            ]
+        )
     )
 
     # Trust scoring thresholds

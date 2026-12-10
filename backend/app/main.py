@@ -2,9 +2,16 @@
 TRACEGUARD FastAPI Backend Application (`backend/app/main.py`).
 """
 
+import sys
 from contextlib import asynccontextmanager
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if _REPO_ROOT.exists() and str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
 from backend.app.api.routes import router
 from backend.app.database.db import SessionLocal, init_db
@@ -60,5 +67,5 @@ def root_info():
         "service": "TRACEGUARD AI Backend",
         "status": "ok",
         "docs": "/docs",
-        "frontend_url": f"http://127.0.0.1:{config.frontend_port}",
+        "frontend_url": config.frontend_url,
     }
