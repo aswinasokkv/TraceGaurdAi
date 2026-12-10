@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import MoneyGrowthChart from '../components/MoneyGrowthChart';
+import SmartCardShowcase from '../components/SmartCardShowcase';
 
 const CURRENCIES = {
   USD: { flag: '🇺🇸', balance: '$92,142.10', symbol: '$' },
@@ -563,6 +564,9 @@ export default function HomePage() {
           subtitle="Real-time asset & cash appreciation"
           multiplier={1}
         />
+
+        {/* Row 4: Smart Card Showcase & Interactive Transaction Strip */}
+        <SmartCardShowcase />
       </div>
     </div>
   );

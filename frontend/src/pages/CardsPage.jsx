@@ -11,6 +11,7 @@ import {
   Wifi,
 } from 'lucide-react';
 import MoneyGrowthChart from '../components/MoneyGrowthChart';
+import SmartCardShowcase from '../components/SmartCardShowcase';
 
 export default function CardsPage() {
   const [frozen, setFrozen] = useState(false);
@@ -213,6 +214,8 @@ export default function CardsPage() {
             </div>
           </section>
         </div>
+
+        <SmartCardShowcase />
 
         <MoneyGrowthChart
           title="Card Cashback & Rewards Value"
