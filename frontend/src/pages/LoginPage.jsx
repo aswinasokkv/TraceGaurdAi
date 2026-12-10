@@ -27,13 +27,13 @@ export default function LoginPage({ setUser }) {
   };
 
   return (
-    <div className="min-h-[75vh] bg-gradient-to-b from-sky-50 to-white flex items-center justify-center px-4 py-12">
-      <div className="bank-card max-w-md w-full rounded-3xl p-8 space-y-6">
+    <div className="min-h-[75vh] bg-[#f3f4f6] flex items-center justify-center px-4 py-12">
+      <div className="bank-card max-w-md w-full rounded-[28px] p-8 space-y-6">
         <div className="space-y-1.5">
-          <div className="w-11 h-11 rounded-2xl bg-sky-500 text-white flex items-center justify-center mb-3 shadow-sm">
+          <div className="w-11 h-11 rounded-2xl bg-[#103b1d] text-[#b4f15f] flex items-center justify-center mb-3 shadow-xs">
             <Landmark className="w-5 h-5" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-900">ApexTrust Online Banking</h1>
+          <h1 className="text-2xl font-bold text-slate-900">Online Banking Sign In</h1>
           <p className="text-xs text-slate-500">
             Sign in to view balances and initiate wire transfers. Protected silently by TRACEGUARD AI—passwords are never logged.
           </p>
@@ -68,7 +68,7 @@ export default function LoginPage({ setUser }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-60"
+            className="w-full py-2.5 rounded-full bg-[#103b1d] hover:bg-[#0b2b14] text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-60"
           >
             {loading ? 'Authenticating...' : 'Sign In'}
             <ArrowRight className="w-4 h-4" />
@@ -76,8 +76,8 @@ export default function LoginPage({ setUser }) {
         </form>
 
         <p className="text-xs text-center text-slate-500">
-          New to ApexTrust?{' '}
-          <Link to="/register" className="text-sky-600 hover:text-sky-700 font-semibold">
+          New here?{' '}
+          <Link to="/register" className="text-[#103b1d] hover:underline font-semibold">
             Open an account
           </Link>
         </p>

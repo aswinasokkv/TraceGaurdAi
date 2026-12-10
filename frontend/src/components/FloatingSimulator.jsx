@@ -353,10 +353,10 @@ export default function FloatingSimulator({ sessionState }) {
       )}
 
       {/* Floating Simulation Control Dock (Bottom-Right) */}
-      <div className="fixed bottom-4 right-4 z-40 w-80 rounded-2xl bg-white/95 backdrop-blur-md border border-sky-200 shadow-2xl text-slate-900 overflow-hidden">
-        <div className="px-4 py-2.5 bg-gradient-to-r from-[#0284c7] to-[#0ea5e9] text-white flex items-center justify-between">
-          <div className="flex items-center gap-2 text-xs font-bold">
-            <Activity className="w-4 h-4" />
+      <div className="fixed bottom-4 right-4 z-40 w-80 rounded-[24px] bg-white/95 backdrop-blur-md border border-slate-200 shadow-2xl text-slate-900 overflow-hidden">
+        <div className="px-4 py-2.5 bg-[#103b1d] text-white flex items-center justify-between">
+          <div className="flex items-center gap-2 text-xs font-semibold">
+            <Activity className="w-4 h-4 text-[#b4f15f]" />
             Live Bot Attack Simulator
           </div>
           <button
@@ -396,7 +396,7 @@ export default function FloatingSimulator({ sessionState }) {
               </select>
             </div>
 
-            <div className="text-[11px] text-sky-700 bg-sky-50 border border-sky-100 rounded-xl px-2.5 py-2 leading-snug">
+            <div className="text-[11px] text-slate-700 bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-2 leading-snug">
               {stepText}
             </div>
 
@@ -405,7 +405,7 @@ export default function FloatingSimulator({ sessionState }) {
                 type="button"
                 disabled={running}
                 onClick={runOnPageSimulation}
-                className="flex-1 py-2 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                className="flex-1 py-2 rounded-full bg-[#103b1d] hover:bg-[#0b2b14] text-white text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
               >
                 <Bot className="w-3.5 h-3.5" />
                 {running ? 'Simulating...' : 'Play Bot on Page'}

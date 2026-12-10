@@ -38,7 +38,7 @@ function AppShell() {
   return (
     <div
       className={`min-h-screen flex flex-col ${
-        isAdminRoute ? 'bg-[#060b18] text-slate-100' : 'bg-white text-slate-900'
+        isAdminRoute ? 'bg-[#060b18] text-slate-100' : 'bg-[#f3f4f6] text-slate-900'
       }`}
     >
       <Navbar user={user} setUser={setUser} sessionState={sessionState} />
@@ -71,13 +71,13 @@ function AppShell() {
       {!isAdminRoute && <FloatingSimulator sessionState={sessionState} />}
 
       <footer
-        className={`py-5 text-center text-xs ${
+        className={`py-4 text-center text-xs ${
           isAdminRoute
             ? 'border-t border-slate-800/70 text-slate-500'
-            : 'border-t border-slate-200 text-slate-500 bg-slate-50'
+            : 'text-slate-400 bg-[#f3f4f6]'
         }`}
       >
-        ApexTrust Bank · Protected by TRACEGUARD AI Multimodal Fraud Shield · Zero Keystroke Content Logging
+        Protected by TRACEGUARD AI Multimodal Fraud Shield · Zero Keystroke Content Logging
       </footer>
     </div>
   );

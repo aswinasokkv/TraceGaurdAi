@@ -28,10 +28,10 @@ export default function AboutPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
       <div className="space-y-3">
-        <span className="inline-block px-3 py-1 rounded-full bg-sky-50 text-sky-600 text-xs font-semibold border border-sky-100">
+        <span className="inline-block px-3 py-1 rounded-full bg-[#b4f15f] text-[#103b1d] text-xs font-semibold">
           Security Architecture
         </span>
-        <h1 className="text-3xl font-bold text-slate-900">ApexTrust Security & TRACEGUARD Fraud Shield</h1>
+        <h1 className="text-3xl font-bold text-slate-900">Security & TRACEGUARD Fraud Shield</h1>
         <p className="text-slate-600 text-base leading-relaxed">
           Engineered for modern digital banking, TRACEGUARD silently verifies human account holders while blocking automated credential-stuffing and scripted transfer bots.
         </p>
@@ -41,8 +41,8 @@ export default function AboutPage() {
         {pillars.map((p) => {
           const Icon = p.icon;
           return (
-            <div key={p.title} className="bank-card rounded-2xl p-6 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600">
+            <div key={p.title} className="bank-card rounded-[24px] p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-[#b4f15f]/40 border border-[#a8ed57] flex items-center justify-center text-[#103b1d]">
                 <Icon className="w-5 h-5" />
               </div>
               <h3 className="text-lg font-semibold text-slate-900">{p.title}</h3>
@@ -52,7 +52,7 @@ export default function AboutPage() {
         })}
       </div>
 
-      <div className="bank-card rounded-2xl p-6 space-y-3 bg-sky-50/40">
+      <div className="bank-card rounded-[24px] p-6 space-y-3 bg-white">
         <h3 className="text-base font-semibold text-slate-900">Banking Compliance & Privacy Standards</h3>
         <ul className="grid sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
           {[
@@ -62,7 +62,7 @@ export default function AboutPage() {
             'SOC administrator override & full audit trail',
           ].map((item) => (
             <li key={item} className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-sky-500 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>{item}</span>
             </li>
           ))}
