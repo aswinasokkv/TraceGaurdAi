@@ -12,6 +12,7 @@ export default function DetectionPopup({ sessionState }) {
     const risk = sessionState?.risk_category;
     const reason = sessionState?.detection_reason || '';
     const trust = sessionState?.trust_score;
+    const botProb = sessionState?.bot_probability;
     const obsId = sessionState?.prediction_seq || 0;
     const observed = sessionState?.modalities_observed;
     const hasObservedModality = observed
@@ -21,21 +22,21 @@ export default function DetectionPopup({ sessionState }) {
     const isBot =
       status === 'BLOCKED' ||
       action === 'BLOCK' ||
-      action === 'CHALLENGE' ||
       risk === 'HIGH_RISK' ||
-      risk === 'SUSPICIOUS_ACTIVITY';
+      (typeof botProb === 'number' && botProb >= 0.65);
 
     const isHuman =
       !isBot &&
       status === 'ACTIVE' &&
-      risk === 'TRUSTED_HUMAN' &&
-      action === 'ALLOW' &&
+      (action === 'ALLOW' ||
+        (trust !== undefined &&
+          Number(trust) >= 55 &&
+          (typeof botProb !== 'number' || botProb < 0.55))) &&
       (hasObservedModality || (reason && !reason.toLowerCase().includes('warm-up')));
 
     if (!isBot && !isHuman) return;
 
     const kind = isBot ? 'bot' : 'human';
-    // Show whenever detection flips kind, or on the first real human evaluation, or every bot alert
     const key = kind === 'bot' ? `bot:${status}:${action}:${obsId}` : `human:${sessionState?.session_id}`;
     if (lastShownKeyRef.current === key) return;
     lastShownKeyRef.current = key;
@@ -77,18 +78,18 @@ export default function DetectionPopup({ sessionState }) {
     <div
       role="status"
       aria-live="polite"
-      className={`fixed top-20 right-4 z-[60] w-80 sm:w-96 rounded-2xl border shadow-2xl backdrop-blur-md p-4 transition-all ${
+      className={`animate-pop-in fixed top-20 right-4 z-[60] w-80 sm:w-96 rounded-[24px] border shadow-2xl backdrop-blur-md p-4 transition-all ${
         isBot
           ? 'bg-rose-950/95 border-rose-500/60 text-white'
-          : 'bg-emerald-950/95 border-emerald-500/60 text-white'
+          : 'bg-[#103b1d]/95 border-[#b4f15f]/60 text-white'
       }`}
     >
       <div className="flex items-start gap-3">
         <div
-          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
+          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border animate-gentle-pulse ${
             isBot
               ? 'bg-rose-500/20 border-rose-400/40 text-rose-300'
-              : 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300'
+              : 'bg-[#b4f15f]/20 border-[#b4f15f]/50 text-[#b4f15f]'
           }`}
         >
           {isBot ? <Bot className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5" />}
@@ -98,7 +99,7 @@ export default function DetectionPopup({ sessionState }) {
           <div className="flex items-center justify-between gap-2">
             <span
               className={`text-sm font-bold tracking-tight ${
-                isBot ? 'text-rose-200' : 'text-emerald-200'
+                isBot ? 'text-rose-200' : 'text-[#b4f15f]'
               }`}
             >
               {popup.title}
@@ -119,7 +120,7 @@ export default function DetectionPopup({ sessionState }) {
                 className={`px-2 py-0.5 rounded-full font-semibold ${
                   isBot
                     ? 'bg-rose-500/25 text-rose-200'
-                    : 'bg-emerald-500/25 text-emerald-200'
+                    : 'bg-[#b4f15f]/20 text-[#b4f15f]'
                 }`}
               >
                 Trust: {Number(popup.trustScore).toFixed(1)} / 100

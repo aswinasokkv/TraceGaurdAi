@@ -8,8 +8,8 @@ export default function Navbar({ user, setUser, sessionState }) {
   const navigate = useNavigate();
   const isAdminRoute = location.pathname.startsWith('/admin');
 
-  const navTab = (to, label) => {
-    const active = location.pathname === to;
+  const navTab = (to, label, alsoMatch = []) => {
+    const active = location.pathname === to || alsoMatch.includes(location.pathname);
     if (isAdminRoute) {
       return (
         <Link
@@ -30,7 +30,7 @@ export default function Navbar({ user, setUser, sessionState }) {
         className={`px-4 py-1.5 rounded-full text-sm font-medium transition ${
           active
             ? 'bg-[#b4f15f] text-slate-900 font-semibold shadow-xs'
-            : 'text-slate-500 hover:text-slate-900 hover:bg-white/70'
+            : 'text-slate-500 hover:text-slate-900 hover:bg-white/80'
         }`}
       >
         {label}
@@ -60,9 +60,9 @@ export default function Navbar({ user, setUser, sessionState }) {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <Link to="/" className="flex items-center gap-3 min-w-0">
+        <Link to="/" className="flex items-center gap-3 min-w-0 group">
           <div
-            className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 shadow-xs ${
+            className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 shadow-xs transition-transform group-hover:scale-105 ${
               isAdminRoute
                 ? 'bg-cyan-500 text-slate-950'
                 : 'bg-gradient-to-br from-[#103b1d] to-[#1f5e31] text-[#b4f15f]'
@@ -88,43 +88,44 @@ export default function Navbar({ user, setUser, sessionState }) {
                   : 'bg-white text-slate-600 border border-slate-200/80'
               }`}
             >
-              <ShieldCheck className="w-3 h-3 text-emerald-600" />
+              <ShieldCheck className="w-3 h-3 text-emerald-600 animate-gentle-pulse" />
               TRACEGUARD
             </span>
           </div>
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
-          {navTab('/', 'Overview')}
-          {navTab('/resources', 'Wealth')}
-          {navTab(user ? '/dashboard' : '/login', 'Cards')}
-          {navTab('/about', 'Tools')}
+          {navTab('/', 'Overview', ['/dashboard'])}
+          {navTab('/wealth', 'Wealth', ['/resources'])}
+          {navTab('/cards', 'Cards')}
+          {navTab('/tools', 'Tools', ['/about'])}
+          {navTab('/transactions', 'Activity')}
           {user?.role === 'admin' && navTab('/admin', 'SOC')}
         </nav>
 
         <div className="flex items-center gap-2">
           <Link
-            to="/resources"
-            aria-label="Search Vault"
-            className={`w-9 h-9 rounded-full flex items-center justify-center transition border ${
+            to="/transactions"
+            aria-label="Search transactions"
+            className={`group w-9 h-9 rounded-full flex items-center justify-center transition border ${
               isAdminRoute
                 ? 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white'
                 : 'bg-white border-slate-200/80 text-slate-700 hover:bg-slate-50 shadow-2xs'
             }`}
           >
-            <Search className="w-4 h-4" />
+            <Search className="w-4 h-4 transition-transform group-hover:scale-110" />
           </Link>
 
           <Link
             to="/about"
             title={`Session Trust Score: ${trustLabel}/100`}
-            className={`h-9 px-3 rounded-full flex items-center gap-1.5 text-xs font-semibold transition border ${
+            className={`group h-9 px-3 rounded-full flex items-center gap-1.5 text-xs font-semibold transition border ${
               isAdminRoute
                 ? 'bg-slate-900 border-slate-700 text-slate-200 hover:bg-slate-800'
                 : 'bg-white border-slate-200/80 text-slate-800 hover:bg-slate-50 shadow-2xs'
             }`}
           >
-            <Bell className="w-3.5 h-3.5 text-slate-600" />
+            <Bell className="w-3.5 h-3.5 text-slate-600 transition-transform group-hover:-rotate-12" />
             <span>{trustLabel}</span>
           </Link>
 

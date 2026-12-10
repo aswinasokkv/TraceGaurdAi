@@ -204,22 +204,22 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   to="/resources"
-                  className="px-4 py-2.5 rounded-full bg-[#103b1d] hover:bg-[#0b2b14] text-white text-xs font-semibold flex items-center gap-2 transition shadow-xs"
+                  className="group px-4 py-2.5 rounded-full bg-[#103b1d] hover:bg-[#0b2b14] text-white text-xs font-semibold flex items-center gap-2 transition shadow-xs"
                 >
-                  <Upload className="w-3.5 h-3.5" />
+                  <Upload className="w-3.5 h-3.5 icon-nudge-up" />
                   Transfer Balance
                 </Link>
                 <button
                   type="button"
                   onClick={handleRequestBalance}
-                  className="px-4 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
+                  className="group px-4 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold flex items-center gap-2 transition cursor-pointer"
                 >
-                  <ArrowDownLeft className="w-3.5 h-3.5" />
+                  <ArrowDownLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5 group-hover:translate-y-0.5" />
                   Request Balance
                 </button>
                 <Link
-                  to="/dashboard"
-                  aria-label="More account options"
+                  to="/cards"
+                  aria-label="Manage cards"
                   className="w-9 h-9 rounded-full hover:bg-slate-100 text-slate-600 flex items-center justify-center transition"
                 >
                   <MoreHorizontal className="w-4 h-4" />
@@ -227,11 +227,11 @@ export default function HomePage() {
               </div>
 
               <Link
-                to="/resources"
-                aria-label="Open Bank Vault"
-                className="w-12 h-12 rounded-full bg-[#b4f15f] hover:bg-[#a3e649] text-slate-900 flex items-center justify-center transition shadow-xs shrink-0"
+                to="/wealth"
+                aria-label="Open Wealth Portfolio"
+                className="group w-12 h-12 rounded-full bg-[#b4f15f] hover:bg-[#a3e649] text-slate-900 flex items-center justify-center transition shadow-xs shrink-0"
               >
-                <ArrowUpRight className="w-5 h-5" />
+                <ArrowUpRight className="w-5 h-5 icon-nudge-tr" />
               </Link>
             </div>
           </section>
@@ -242,7 +242,7 @@ export default function HomePage() {
             <svg
               aria-hidden="true"
               viewBox="0 0 120 120"
-              className="w-44 h-44 text-[#93da3f]/55 absolute -top-4 -right-4 pointer-events-none"
+              className="w-44 h-44 text-[#93da3f]/55 absolute -top-4 -right-4 pointer-events-none animate-float-slow"
               fill="currentColor"
             >
               <path d="M60 0 C64 42, 78 56, 120 60 C78 64, 64 78, 60 120 C56 78, 42 64, 0 60 C42 56, 56 42, 60 0 Z" />
@@ -251,14 +251,14 @@ export default function HomePage() {
             <div className="flex items-center justify-between relative z-10">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#103b1d] text-white text-[11px] font-bold tracking-wide">
                 <span>PRIORITY</span>
-                <span className="w-5 h-5 rounded-full bg-[#b4f15f] text-[#103b1d] flex items-center justify-center">
+                <span className="w-5 h-5 rounded-full bg-[#b4f15f] text-[#103b1d] flex items-center justify-center animate-gentle-pulse">
                   <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                 </span>
               </div>
 
               <Link
-                to="/about"
-                aria-label="Rewards details"
+                to="/wealth"
+                aria-label="Rewards and Wealth details"
                 className="w-9 h-9 rounded-full bg-white/30 hover:bg-white/45 text-slate-900 flex items-center justify-center transition"
               >
                 <MoreHorizontal className="w-4 h-4" />
@@ -483,7 +483,7 @@ export default function HomePage() {
                 <h2 className="text-base font-semibold text-slate-900">Transactions</h2>
               </div>
               <Link
-                to="/resources"
+                to="/transactions"
                 aria-label="View all transactions"
                 className="w-8 h-8 rounded-full border border-slate-200 hover:bg-slate-50 text-slate-600 flex items-center justify-center transition"
               >

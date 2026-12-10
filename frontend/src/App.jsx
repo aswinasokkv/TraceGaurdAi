@@ -6,6 +6,10 @@ import AccessRestricted from './components/AccessRestricted';
 import DetectionPopup from './components/DetectionPopup';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
+import WealthPage from './pages/WealthPage';
+import CardsPage from './pages/CardsPage';
+import ToolsPage from './pages/ToolsPage';
+import TransactionsPage from './pages/TransactionsPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import UserDashboardPage from './pages/UserDashboardPage';
@@ -57,6 +61,10 @@ function AppShell() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/wealth" element={<WealthPage />} />
+          <Route path="/cards" element={<CardsPage />} />
+          <Route path="/tools" element={<ToolsPage />} />
+          <Route path="/transactions" element={<TransactionsPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/login" element={<LoginPage setUser={setUser} />} />
           <Route path="/register" element={<RegisterPage setUser={setUser} />} />
