@@ -162,7 +162,7 @@ export default function MoneyGrowthChart({
             <Area
               type="monotone"
               dataKey="v"
-              stroke="#103b1d"
+              stroke="#16a34a"
               strokeWidth={2.75}
               fill="url(#stockLimeGrad)"
               activeDot={{ r: 5, fill: '#b4f15f', stroke: '#103b1d', strokeWidth: 2 }}

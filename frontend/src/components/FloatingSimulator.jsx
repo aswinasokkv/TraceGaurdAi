@@ -353,7 +353,7 @@ export default function FloatingSimulator({ sessionState }) {
       )}
 
       {/* Floating Simulation Control Dock (Bottom-Right) */}
-      <div className="fixed bottom-4 right-4 z-40 w-80 rounded-[24px] bg-white/95 backdrop-blur-md border border-slate-200 shadow-2xl text-slate-900 overflow-hidden">
+      <div className="fixed bottom-4 right-4 z-40 w-80 rounded-[24px] bg-white/95 dark:bg-[#121916]/95 backdrop-blur-md border border-slate-200 dark:border-[#b4f15f]/20 shadow-2xl text-slate-900 dark:text-slate-100 overflow-hidden">
         <div className="px-4 py-2.5 bg-[#103b1d] text-white flex items-center justify-between">
           <div className="flex items-center gap-2 text-xs font-semibold">
             <Activity className="w-4 h-4 text-[#b4f15f]" />
@@ -386,7 +386,7 @@ export default function FloatingSimulator({ sessionState }) {
                 disabled={running}
                 value={selectedProfile}
                 onChange={(e) => setSelectedProfile(e.target.value)}
-                className="w-full px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-800 focus:outline-none focus:border-sky-500"
+                className="w-full px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-[#19241f] border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:border-sky-500"
               >
                 {PROFILES.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -396,7 +396,7 @@ export default function FloatingSimulator({ sessionState }) {
               </select>
             </div>
 
-            <div className="text-[11px] text-slate-700 bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-2 leading-snug">
+            <div className="text-[11px] text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-[#19241f] border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 leading-snug">
               {stepText}
             </div>
 

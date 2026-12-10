@@ -1,12 +1,28 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Bell, LogOut, Search, ShieldCheck } from 'lucide-react';
+import { Bell, LogOut, Moon, Search, ShieldCheck, Sun } from 'lucide-react';
 import { clearAuthSession } from '../services/api';
 
 export default function Navbar({ user, setUser, sessionState }) {
   const location = useLocation();
   const navigate = useNavigate();
   const isAdminRoute = location.pathname.startsWith('/admin');
+  const [dark, setDark] = useState(() => {
+    try {
+      return localStorage.getItem('tg_theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark);
+    try {
+      localStorage.setItem('tg_theme', dark ? 'dark' : 'light');
+    } catch {
+      // ignore storage errors
+    }
+  }, [dark]);
 
   const navTab = (to, label, alsoMatch = []) => {
     const active = location.pathname === to || alsoMatch.includes(location.pathname);
@@ -104,6 +120,24 @@ export default function Navbar({ user, setUser, sessionState }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setDark((d) => !d)}
+            aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={dark ? 'Light Theme' : 'Dark Theme'}
+            className={`group w-9 h-9 rounded-full flex items-center justify-center transition border cursor-pointer ${
+              isAdminRoute
+                ? 'bg-slate-900 border-slate-700 text-slate-300 hover:text-white'
+                : 'bg-white border-slate-200/80 text-slate-700 hover:bg-slate-50 shadow-2xs dark:bg-[#19241f] dark:border-slate-700 dark:text-[#b4f15f]'
+            }`}
+          >
+            {dark ? (
+              <Sun className="w-4 h-4 transition-transform group-hover:rotate-45" />
+            ) : (
+              <Moon className="w-4 h-4 transition-transform group-hover:-rotate-12" />
+            )}
+          </button>
+
           <Link
             to="/transactions"
             aria-label="Search transactions"

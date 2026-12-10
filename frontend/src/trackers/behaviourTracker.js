@@ -18,6 +18,51 @@ import {
   setSessionCredentials,
 } from '../services/api';
 
+export const BLOCK_COOLDOWN_MS = 30000;
+
+export function getBlockCooldown() {
+  try {
+    const until = Number(localStorage.getItem('tg_block_until') || 0);
+    if (until && Date.now() < until) {
+      const info = JSON.parse(localStorage.getItem('tg_block_info') || '{}');
+      return { active: true, until, remainingMs: until - Date.now(), info };
+    }
+    localStorage.removeItem('tg_block_until');
+    localStorage.removeItem('tg_block_info');
+  } catch {
+    // ignore storage errors
+  }
+  return { active: false, until: 0, remainingMs: 0, info: {} };
+}
+
+export function setBlockCooldown(info = {}) {
+  try {
+    const existing = Number(localStorage.getItem('tg_block_until') || 0);
+    const until = existing && Date.now() < existing ? existing : Date.now() + BLOCK_COOLDOWN_MS;
+    localStorage.setItem('tg_block_until', String(until));
+    localStorage.setItem(
+      'tg_block_info',
+      JSON.stringify({
+        sessionId: info.sessionId || null,
+        reason: info.reason || null,
+        trustScore: info.trustScore ?? null,
+      })
+    );
+    return until;
+  } catch {
+    return Date.now() + BLOCK_COOLDOWN_MS;
+  }
+}
+
+export function clearBlockCooldown() {
+  try {
+    localStorage.removeItem('tg_block_until');
+    localStorage.removeItem('tg_block_info');
+  } catch {
+    // ignore
+  }
+}
+
 class BehaviourTracker {
   constructor() {
     this.buffer = [];
@@ -47,7 +92,16 @@ class BehaviourTracker {
   }
 
   notify(statusObj) {
-    this.lastStatus = { ...this.lastStatus, ...statusObj };
+    let next = { ...this.lastStatus, ...statusObj };
+    if (next.status === 'BLOCKED') {
+      const until = setBlockCooldown({
+        sessionId: next.session_id,
+        reason: next.detection_reason,
+        trustScore: next.trust_score,
+      });
+      next.block_until = until;
+    }
+    this.lastStatus = next;
     for (const fn of this.listeners) {
       fn(this.lastStatus);
     }
@@ -81,6 +135,20 @@ class BehaviourTracker {
     if (this.started) return;
     this.started = true;
 
+    const cooldown = getBlockCooldown();
+    if (cooldown.active) {
+      this.notify({
+        session_id: cooldown.info?.sessionId || null,
+        status: 'BLOCKED',
+        trust_score: cooldown.info?.trustScore ?? 0,
+        risk_category: 'HIGH_RISK',
+        security_action: 'BLOCK',
+        detection_reason: cooldown.info?.reason || 'Security cooldown active after bot detection',
+        block_until: cooldown.until,
+      });
+      return;
+    }
+
     const { sessionId, sessionToken } = getSessionCredentials();
     if (!sessionId || !sessionToken) {
       try {
@@ -91,9 +159,18 @@ class BehaviourTracker {
     } else {
       try {
         const status = await api.getSessionStatus();
-        // On a fresh page load (refresh), reset any previously BLOCKED session
         if (status.status === 'BLOCKED') {
-          await this.startFreshSession();
+          const until = setBlockCooldown({
+            sessionId: status.session_id,
+            reason: status.latest_reason,
+            trustScore: status.trust_score,
+          });
+          this.notify({
+            ...status,
+            detection_reason: status.latest_reason,
+            block_until: until,
+          });
+          return;
         } else {
           this.notify(status);
         }

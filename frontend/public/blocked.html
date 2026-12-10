@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bot Detected · Access Restricted | TRACEGUARD AI</title>
+    <style>
+      :root {
+        --bg: #f3f4f6;
+        --card: #ffffff;
+        --border: rgba(226, 232, 240, 0.9);
+        --text: #111827;
+        --muted: #6b7280;
+        --surface: #f8fafc;
+        --forest: #103b1d;
+        --lime: #b4f15f;
+        --rose-bg: #fff1f2;
+        --rose-border: #fecdd3;
+        --rose-text: #be123c;
+      }
+
+      html.dark {
+        --bg: #0b0f0d;
+        --card: #121916;
+        --border: rgba(180, 241, 95, 0.16);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --surface: #18221e;
+        --forest: #b4f15f;
+        --lime: #103b1d;
+        --rose-bg: rgba(225, 29, 72, 0.14);
+        --rose-border: rgba(244, 63, 94, 0.35);
+        --rose-text: #fda4af;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 560px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 32px;
+        box-shadow: 0 20px 50px -18px rgba(15, 23, 42, 0.22);
+        text-align: center;
+        position: relative;
+      }
+
+      .theme-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 36px;
+        height: 36px;
+        border-radius: 9999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+      }
+
+      .icon-wrap {
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 18px;
+        border-radius: 20px;
+        background: var(--rose-bg);
+        border: 1px solid var(--rose-border);
+        color: var(--rose-text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: pulseRing 2.2s ease-in-out infinite;
+      }
+
+      @keyframes pulseRing {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.06); }
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 9999px;
+        background: var(--rose-bg);
+        border: 1px solid var(--rose-border);
+        color: var(--rose-text);
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      h1 {
+        margin: 14px 0 8px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin: 0 0 20px;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      .details {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 16px;
+        text-align: left;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 18px;
+      }
+
+      .details strong {
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-weight: 600;
+      }
+
+      .timer-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 16px;
+        margin-bottom: 20px;
+      }
+
+      .timer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      .seconds {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--rose-text);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .seconds.ready {
+        color: #16a34a;
+      }
+
+      .track {
+        width: 100%;
+        height: 8px;
+        border-radius: 9999px;
+        background: rgba(148, 163, 184, 0.25);
+        overflow: hidden;
+      }
+
+      .bar {
+        height: 100%;
+        width: 100%;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #e11d48, #f97316);
+        transition: width 0.4s linear;
+      }
+
+      .bar.ready {
+        background: #a8ed57;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 13px 20px;
+        border-radius: 9999px;
+        border: none;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        background: #103b1d;
+        color: #ffffff;
+      }
+
+      html.dark .btn {
+        background: #b4f15f;
+        color: #103b1d;
+      }
+
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .btn:not(:disabled):hover {
+        transform: translateY(-1px);
+      }
+
+      .foot {
+        margin-top: 16px;
+        font-size: 11px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <button id="themeToggle" class="theme-btn" type="button" title="Toggle theme" aria-label="Toggle dark or light theme">
+        🌙
+      </button>
+
+      <div class="icon-wrap" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 8V4H8" />
+          <rect width="16" height="12" x="4" y="8" rx="2" />
+          <path d="M2 14h2" />
+          <path d="M20 14h2" />
+          <path d="M15 13v2" />
+          <path d="M9 13v2" />
+        </svg>
+      </div>
+
+      <span class="badge">TRACEGUARD Active Defence · Bot Detected</span>
+      <h1>Access Temporarily Restricted</h1>
+      <p class="subtitle">
+        Server-side behavioural intelligence flagged automated bot activity on this session. Please wait for the security cooldown timer before starting a new verified session.
+      </p>
+
+      <section class="details">
+        <div><strong>Session ID:</strong> <span id="sid" class="mono">Active Session</span></div>
+        <div><strong>Trust Score:</strong> <span id="trust" class="mono">—</span></div>
+        <div><strong>Detection Trigger:</strong> <span id="reason">Automated non-human behavioural signature</span></div>
+      </section>
+
+      <section class="timer-box">
+        <div class="timer-row">
+          <span id="timerLabel">Security Cooldown Remaining</span>
+          <span id="countdown" class="seconds">30s</span>
+        </div>
+        <div class="track">
+          <div id="progressBar" class="bar"></div>
+        </div>
+      </section>
+
+      <button id="resumeBtn" class="btn" type="button" disabled>
+        Locked — Wait 30s to Retry
+      </button>
+
+      <p class="foot">
+        Protected by TRACEGUARD AI Multimodal Fraud Shield · Zero Keystroke Content Logging
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        const COOLDOWN_MS = 30000;
+        const root = document.documentElement;
+        const themeBtn = document.getElementById('themeToggle');
+
+        function applyTheme(t) {
+          if (t === 'dark') {
+            root.classList.add('dark');
+            themeBtn.textContent = '☀️';
+          } else {
+            root.classList.remove('dark');
+            themeBtn.textContent = '🌙';
+          }
+          try { localStorage.setItem('tg_theme', t); } catch (e) {}
+        }
+
+        const savedTheme = (function () {
+          try { return localStorage.getItem('tg_theme') || 'light'; } catch (e) { return 'light'; }
+        })();
+        applyTheme(savedTheme);
+
+        themeBtn.addEventListener('click', function () {
+          applyTheme(root.classList.contains('dark') ? 'light' : 'dark');
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        let storedInfo = {};
+        try {
+          storedInfo = JSON.parse(localStorage.getItem('tg_block_info') || '{}');
+        } catch (e) {}
+
+        const sid = params.get('session') || storedInfo.sessionId || 'BLOCKED-SESSION';
+        const trust = params.get('trust') || storedInfo.trustScore;
+        const reason = params.get('reason') || storedInfo.reason || 'Automated non-human behavioural signature detected';
+
+        document.getElementById('sid').textContent = sid;
+        document.getElementById('trust').textContent =
+          trust !== undefined && trust !== null && trust !== ''
+            ? Number(trust).toFixed(1) + ' / 100'
+            : 'Restricted';
+        document.getElementById('reason').textContent = reason;
+
+        let until = Number(params.get('until') || localStorage.getItem('tg_block_until') || 0);
+        if (!until || Number.isNaN(until)) {
+          until = Date.now() + COOLDOWN_MS;
+          try { localStorage.setItem('tg_block_until', String(until)); } catch (e) {}
+        }
+
+        const countdownEl = document.getElementById('countdown');
+        const labelEl = document.getElementById('timerLabel');
+        const barEl = document.getElementById('progressBar');
+        const resumeBtn = document.getElementById('resumeBtn');
+
+        function tick() {
+          const remainingMs = Math.max(0, until - Date.now());
+          const remainingSec = Math.ceil(remainingMs / 1000);
+          const pct = Math.max(0, Math.min(100, (remainingMs / COOLDOWN_MS) * 100));
+          barEl.style.width = pct + '%';
+
+          if (remainingMs <= 0) {
+            countdownEl.textContent = 'Ready';
+            countdownEl.classList.add('ready');
+            labelEl.textContent = 'Cooldown Complete — Human Verification Ready';
+            barEl.style.width = '100%';
+            barEl.classList.add('ready');
+            resumeBtn.disabled = false;
+            resumeBtn.textContent = 'Return to Banking Portal';
+            try {
+              localStorage.removeItem('tg_block_until');
+              localStorage.removeItem('tg_block_info');
+              sessionStorage.removeItem('tg_session_id');
+              sessionStorage.removeItem('tg_session_token');
+            } catch (e) {}
+            return true;
+          }
+
+          countdownEl.textContent = remainingSec + 's';
+          resumeBtn.disabled = true;
+          resumeBtn.textContent = 'Locked — Wait ' + remainingSec + 's to Retry';
+          return false;
+        }
+
+        if (!tick()) {
+          const iv = window.setInterval(function () {
+            if (tick()) window.clearInterval(iv);
+          }, 250);
+        }
+
+        resumeBtn.addEventListener('click', function () {
+          try {
+            localStorage.removeItem('tg_block_until');
+            localStorage.removeItem('tg_block_info');
+            sessionStorage.removeItem('tg_session_id');
+            sessionStorage.removeItem('tg_session_token');
+          } catch (e) {}
+          window.location.replace('/');
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -39,6 +39,19 @@ function AppShell() {
 
   const isSiteBlocked = !isAdminRoute && sessionState?.status === 'BLOCKED';
 
+  useEffect(() => {
+    if (!isSiteBlocked) return;
+    const params = new URLSearchParams();
+    if (sessionState?.session_id) params.set('session', sessionState.session_id);
+    if (sessionState?.trust_score !== undefined) params.set('trust', String(sessionState.trust_score));
+    if (sessionState?.detection_reason) params.set('reason', sessionState.detection_reason);
+    if (sessionState?.block_until) params.set('until', String(sessionState.block_until));
+    const timer = window.setTimeout(() => {
+      window.location.replace(`/blocked.html?${params.toString()}`);
+    }, 450);
+    return () => window.clearTimeout(timer);
+  }, [isSiteBlocked, sessionState?.session_id, sessionState?.trust_score, sessionState?.detection_reason, sessionState?.block_until]);
+
   return (
     <div
       className={`min-h-screen flex flex-col ${
@@ -55,6 +68,7 @@ function AppShell() {
           sessionId={sessionState?.session_id}
           reason={sessionState?.detection_reason}
           trustScore={sessionState?.trust_score}
+          blockUntil={sessionState?.block_until}
         />
       )}
 
